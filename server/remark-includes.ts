@@ -13,7 +13,7 @@ import type { Node, Parent } from "unist";
 import type { Root, Code, Text } from "mdast";
 import type { VFile } from "vfile";
 
-import { join } from "path";
+import { join, normalize } from "path";
 import { existsSync, readFileSync } from "fs";
 import { visitParents } from "unist-util-visit-parents";
 import { visit, SKIP } from "unist-util-visit";
@@ -265,19 +265,6 @@ const isInclude = (node: Node) => {
   return typeof valNode.value === "string" && includeRegexp.test(valNode.value);
 };
 
-// Text of every include still in the tree. Used to tell a pass that resolved
-// something from one that only rewrote a partial into the same include.
-const includeSignature = (tree: Node): string => {
-  const parts: string[] = [];
-  visit(tree, (node: Node) => {
-    const value = (node as Text | Code).value;
-    if (typeof value === "string" && includeRegexp.test(value)) {
-      parts.push(value);
-    }
-  });
-  return parts.join("\0");
-};
-
 type UpdatePathsOptions = {
   node: Node;
   versionRootDir: string;
@@ -356,16 +343,11 @@ export default function remarkIncludes({
 
     const lastErrorIndex = vfile.messages.length;
 
-    // Splicing a partial replaces the include node while its parent is being
-    // walked, so the parent's index advances past the partial's first block.
-    // An include on that first line stays in the tree (#650, #44). Another
-    // pass starts at the root and resolves it. Stop when a pass changes
-    // nothing, and cap the repeats so a partial that includes itself cannot
-    // loop.
-    const maxPasses = 8;
+    // Splicing during the walk can skip the first inserted block. Repeat
+    // while a pass inserts partials, keeping each include's own ancestry.
     const visited = new WeakSet<Node>();
-    let previous = includeSignature(root);
-    for (let pass = 0; pass < maxPasses; pass++) {
+    const ancestry = new WeakMap<Node, readonly string[]>();
+    while (
       resolveIncludePass(
         root,
         vfile,
@@ -374,12 +356,10 @@ export default function remarkIncludes({
         resolve,
         updatePaths,
         visited,
-      );
-      const next = includeSignature(root);
-      if (next === previous) {
-        break;
-      }
-      previous = next;
+        ancestry,
+      )
+    ) {
+      // The next pass visits any inserted nodes the previous walk skipped.
     }
 
     updateMessages({
@@ -399,98 +379,106 @@ function resolveIncludePass(
   resolve: boolean,
   updatePaths: RemarkIncludesOptions["updatePaths"],
   visited: WeakSet<Node>,
-) {
-    visitParents(root, isInclude, (node: Node, ancestors: Parent[]) => {
-      // A later pass must not lint the same node again. Nodes spliced in
-      // from a partial are new, so an include on the first line is still seen.
-      if (visited.has(node)) {
-        return;
-      }
-      visited.add(node);
+  ancestry: WeakMap<Node, readonly string[]>,
+): boolean {
+  let insertedPartial = false;
+  visitParents(root, isInclude, (node: Node, ancestors: Parent[]) => {
+    // A later pass must not lint the same node again. Nodes spliced in
+    // from a partial are new, so an include on the first line is still seen.
+    if (visited.has(node)) {
+      return;
+    }
+    visited.add(node);
 
-      if (node.type === "code") {
-        let code = node as Code;
-        const noIncludes = numIncludes(code.value);
-        for (let i = 0; i < (noIncludes ?? 0); i++) {
-          const { result, error } = resolveIncludes({
-            value: code.value,
-            filePath: vfile.path,
-            rootDir: resolvedRootDir,
-          });
+    if (node.type === "code") {
+      let code = node as Code;
+      const noIncludes = numIncludes(code.value);
+      for (let i = 0; i < (noIncludes ?? 0); i++) {
+        const { result, error } = resolveIncludes({
+          value: code.value,
+          filePath: vfile.path,
+          rootDir: resolvedRootDir,
+        });
 
-          if (resolve) {
-            code.value = result;
-          }
-
-          if (lint && error) {
-            vfile.message(error, node);
-          }
+        if (resolve) {
+          code.value = result;
         }
-      } else if (node.type === "text") {
-        const parent = ancestors[ancestors.length - 1];
 
-        if (parent.type === "paragraph") {
-          const txt = node as Text;
-          if (parent.children && parent.children.length === 1) {
-            if (exactIncludeRegexp.test(txt.value.trim())) {
-              const { result, error } = resolveIncludes({
-                value: txt.value,
-                filePath: vfile.path,
-                rootDir: resolvedRootDir,
-              });
+        if (lint && error) {
+          vfile.message(error, node);
+        }
+      }
+    } else if (node.type === "text") {
+      const parent = ancestors[ancestors.length - 1];
 
-              const includeExpr = txt.value.match(exactIncludeRegexp)![1];
-              const path = includeExpr.split(" ")[0];
-
-              // Parse the partial as a Markdown AST and insert it into the
-              // parent AST.
-              if (resolve) {
-                if (path.match(/\.mdx?$/)) {
-                  const tree = fromMarkdown(result, {
-                    extensions: [mdxjs(), gfm(), frontmatter()],
-                    mdastExtensions: [
-                      mdxFromMarkdown(),
-                      gfmFromMarkdown(),
-                      frontmatterFromMarkdown(["yaml"]),
-                    ],
-                  });
-
-                  // Parsing the include results in embedding the <summary> of
-                  // a <details> box in a <p>, which prevents Docusaurus from
-                  // rendering the summary correctly. Make the summary a
-                  // first-level child of the <details>.
-                  visit(tree as unknown as Node, elevateSummary as Visitor);
-
-                  // Replace relative paths in the partial so they match the
-                  // directory structure of the including page.
-                  updatePaths?.({
-                    node: tree as Root,
-                    versionRootDir: resolvedRootDir,
-                    includePath: path,
-                    vfile,
-                  });
-
-                  const grandParent = ancestors[ancestors.length - 2] as Parent;
-                  const parentIndex = grandParent.children.indexOf(parent);
-
-                  grandParent.children.splice(
-                    parentIndex,
-                    1,
-                    ...(tree as Root).children,
-                  );
-                } else {
-                  txt.value = result;
-                }
-              }
-
-              if (lint && error) {
-                vfile.message(error, node);
-              }
-            } else if (lint) {
-              vfile.message(
-                "Includes only works if they are the only content on the line",
+      if (parent.type === "paragraph") {
+        const txt = node as Text;
+        if (parent.children && parent.children.length === 1) {
+          const includeExpr = txt.value.trim().match(exactIncludeRegexp);
+          if (includeExpr) {
+            const path = includeExpr[1].split(" ")[0];
+            const normalizedPath = normalize(path);
+            const parents = ancestry.get(node) ?? [];
+            const isMarkdown = /\.mdx?$/.test(path);
+            if (resolve && isMarkdown && parents.includes(normalizedPath)) {
+              vfile.fail(
+                `Circular partial include: ${[...parents, normalizedPath].join(" -> ")}`,
                 node,
+                "remark-lint:includes",
               );
+            }
+
+            const { result, error } = resolveIncludes({
+              value: txt.value,
+              filePath: vfile.path,
+              rootDir: resolvedRootDir,
+            });
+
+            // Parse the partial as a Markdown AST and insert it into the
+            // parent AST.
+            if (resolve && !error) {
+              if (isMarkdown) {
+                const tree = fromMarkdown(result, {
+                  extensions: [mdxjs(), gfm(), frontmatter()],
+                  mdastExtensions: [
+                    mdxFromMarkdown(),
+                    gfmFromMarkdown(),
+                    frontmatterFromMarkdown(["yaml"]),
+                  ],
+                });
+
+                // Parsing the include results in embedding the <summary> of
+                // a <details> box in a <p>, which prevents Docusaurus from
+                // rendering the summary correctly. Make the summary a
+                // first-level child of the <details>.
+                visit(tree as unknown as Node, elevateSummary as Visitor);
+
+                // Replace relative paths in the partial so they match the
+                // directory structure of the including page.
+                updatePaths?.({
+                  node: tree as Root,
+                  versionRootDir: resolvedRootDir,
+                  includePath: path,
+                  vfile,
+                });
+
+                const childAncestry = [...parents, normalizedPath];
+                visit(tree, isInclude, (child: Node) => {
+                  ancestry.set(child, childAncestry);
+                });
+
+                const grandParent = ancestors[ancestors.length - 2] as Parent;
+                const parentIndex = grandParent.children.indexOf(parent);
+
+                grandParent.children.splice(parentIndex, 1, ...tree.children);
+                insertedPartial = true;
+              } else {
+                txt.value = result;
+              }
+            }
+
+            if (lint && error) {
+              vfile.message(error, node);
             }
           } else if (lint) {
             vfile.message(
@@ -498,9 +486,16 @@ function resolveIncludePass(
               node,
             );
           }
+        } else if (lint) {
+          vfile.message(
+            "Includes only works if they are the only content on the line",
+            node,
+          );
         }
-      } else if (lint) {
-        vfile.message("Includes only work in paragraphs and code blocks", node);
       }
-    });
+    } else if (lint) {
+      vfile.message("Includes only work in paragraphs and code blocks", node);
+    }
+  });
+  return insertedPartial;
 }

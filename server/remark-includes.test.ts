@@ -1,5 +1,12 @@
 import { VFile, VFileOptions } from "vfile";
-import { readFileSync } from "fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "fs";
+import { tmpdir } from "os";
 import { resolve } from "path";
 import { remark } from "remark";
 import remarkMdx from "remark-mdx";
@@ -13,7 +20,7 @@ import remarkIncludes, {
 } from "../server/remark-includes";
 import { updatePathsInIncludesTests } from "../server/asset-path-helpers";
 
-import { describe, expect, test } from "@jest/globals";
+import { afterEach, beforeEach, describe, expect, test } from "@jest/globals";
 
 const transformer = (
   vfileOptions: VFileOptions,
@@ -140,6 +147,73 @@ describe("server/remark-includes", () => {
     expect(result).toContain("Lorem ipsum dolor sit amet");
     expect(result).toContain("Tail after the nested include.");
     expect(result).not.toMatch(/\(!/);
+  });
+
+  describe("Nested partials", () => {
+    let rootDir: string;
+
+    beforeEach(() => {
+      rootDir = mkdtempSync(resolve(tmpdir(), "remark-includes-"));
+    });
+
+    afterEach(() => {
+      rmSync(rootDir, { recursive: true, force: true });
+    });
+
+    const render = (value: string) =>
+      transformer({ value, path: resolve(rootDir, "page.mdx") }, { rootDir });
+
+    test("resolves more than eight first-line includes", () => {
+      for (let index = 0; index < 9; index++) {
+        writeFileSync(
+          resolve(rootDir, `partial-${index}.mdx`),
+          `(!partial-${index + 1}.mdx!)\n`,
+        );
+      }
+      writeFileSync(resolve(rootDir, "partial-9.mdx"), "Last partial.\n");
+
+      expect(render("(!partial-0.mdx!)\n").toString()).toBe("Last partial.\n");
+    });
+
+    test.each([
+      ["a.mdx", "a.mdx -> a.mdx"],
+      ["b.mdx", "a.mdx -> b.mdx -> a.mdx"],
+    ])("reports a circular include through %s", (next, chain) => {
+      writeFileSync(
+        resolve(rootDir, "a.mdx"),
+        `(!${next}!)\n\nSibling text.\n`,
+      );
+      writeFileSync(resolve(rootDir, "b.mdx"), "(!./a.mdx!)\n");
+
+      expect(() => render("(!a.mdx!)\n\n(!b.mdx!)\n")).toThrow(chain);
+    });
+
+    test("resolves repeated includes in a tab and keeps each partial's asset paths", () => {
+      mkdirSync(resolve(rootDir, "outer"));
+      mkdirSync(resolve(rootDir, "inner"));
+      writeFileSync(
+        resolve(rootDir, "outer/tab.mdx"),
+        `<TabItem value="example">
+
+(!inner/content.mdx!)
+
+(!inner/content.mdx!)
+
+![Outer](./outer.png)
+
+</TabItem>
+`,
+      );
+      writeFileSync(
+        resolve(rootDir, "inner/content.mdx"),
+        "![Inner](./inner.png)\n",
+      );
+
+      const result = render("(!outer/tab.mdx!)\n").toString();
+      expect(result.match(/inner\/inner\.png/g)).toHaveLength(2);
+      expect(result).toContain("![Outer](outer/outer.png)");
+      expect(result).not.toContain("(!");
+    });
   });
 
   test("Leave includes in place on { resolve: false }", () => {
