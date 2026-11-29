@@ -370,7 +370,15 @@ export default function remarkIncludes({
       if (!exactIncludeRegexp.test(trimmed)) {
         return;
       }
-      paragraph.children = [{ type: "text", value: trimmed } as Text];
+      // Parse without GFM autolinks so the text receives the same escape and
+      // character-reference decoding as an include that was never split.
+      const [parsed] = fromMarkdown(trimmed).children;
+      const inlines = parsed?.type === "paragraph" ? parsed.children : [];
+      const value =
+        inlines.length === 1 && inlines[0].type === "text"
+          ? inlines[0].value
+          : trimmed;
+      paragraph.children = [{ type: "text", value } as Text];
     });
 
     visitParents(root, isInclude, (node: Node, ancestors: Parent[]) => {

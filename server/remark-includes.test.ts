@@ -446,6 +446,18 @@ This is a partial.
     );
   });
 
+  test("Resolves escaped quotes in an include with an https URL", () => {
+    const actual = transformer({
+      value: String.raw`(!error-message.mdx message="Installation==successful! Type \\"Continue\\" to proceed to https://example.com."!)
+`,
+      path: "server/fixtures/includes/url-page.mdx",
+    }).toString();
+
+    expect(actual).toBe(
+      '```text\nInstallation==successful! Type "Continue" to proceed to https://example.com.\n```\n',
+    );
+  });
+
   describe("Resolves relative links in partials based on the path of the partial", () => {
     const includingRelativeLink = `Here are instructions on installing the software:
 
