@@ -1,11 +1,7 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, test } from "@jest/globals";
 
-const css = readFileSync(
-  join(process.cwd(), "src/theme/DocSidebarItem/Link/tag.module.css"),
-  "utf8",
-);
+const css = readFileSync(new URL("./tag.module.css", import.meta.url), "utf8");
 
 // A tagged sidebar row uses ::before for the pill and ::after for the caret.
 // row-reverse puts that caret on the left, so the row looks like a child.
