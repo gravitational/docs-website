@@ -16,7 +16,7 @@ import type { VFile } from "vfile";
 import { join } from "path";
 import { existsSync, readFileSync } from "fs";
 import { visitParents } from "unist-util-visit-parents";
-import { visit, SKIP } from "unist-util-visit";
+import { visit } from "unist-util-visit";
 import type { Visitor } from "unist-util-visit";
 import { fromMarkdown } from "mdast-util-from-markdown";
 
@@ -322,8 +322,6 @@ const elevateSummary = (node: Node) => {
       tr.children.splice(i, 1);
     });
   });
-
-  return SKIP;
 };
 
 export default function remarkIncludes({

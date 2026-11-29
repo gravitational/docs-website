@@ -144,7 +144,43 @@ Note that without specifying ttl the lock remains.
     const text = paragraph.children
       .map((child: { value?: string }) => child.value ?? "")
       .join("");
-    expect(text).toContain("Note that without specifying ttl the lock remains.");
+    expect(text).toContain(
+      "Note that without specifying ttl the lock remains.",
+    );
+  });
+
+  test("Lifts a nested details summary that shares a paragraph", () => {
+    const value = readFileSync(
+      resolve("server/fixtures/page-nested-details.mdx"),
+      "utf-8",
+    );
+    const tree = JSON.parse(
+      transformerAsJSON({
+        value,
+        path: "/content/4.0/docs/pages/filename.mdx",
+      }),
+    );
+
+    expect(tree.children).toMatchObject([
+      {
+        name: "details",
+        children: [
+          { name: "summary", children: [{ value: "Outer summary" }] },
+          {
+            name: "details",
+            children: [
+              { name: "summary", children: [{ value: "Inner summary" }] },
+              {
+                type: "paragraph",
+                children: [
+                  { value: expect.stringContaining("Inner paragraph text.") },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ]);
   });
 
   test("Leave includes in place on { resolve: false }", () => {
