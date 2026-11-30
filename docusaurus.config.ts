@@ -41,6 +41,7 @@ import { llmsTxtPluginOptions } from "./server/llms";
 import { fetchVideoMeta } from "./server/youtube-meta";
 import { getFromSecretOrEnv } from "./utils/general";
 import addTokenCounts from "./server/llms/add-token-counts";
+import pluginRedirectsJSON from "./server/plugin-redirects-json";
 
 const latestVersion = getLatestVersion();
 
@@ -473,6 +474,7 @@ const config: Config = {
         },
       };
     },
+    pluginRedirectsJSON,
   ].filter(Boolean),
 };
 
