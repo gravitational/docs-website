@@ -1,0 +1,283 @@
+/*
+ * Color tokens for light and dark modes.
+ */
+:root {
+  color-scheme: light;
+  /* Background */
+  --background-depth-4: #e6e9ea;
+  --background-depth-3: #f1f2f4;
+  --background-depth-2: #fbfbfc;
+  --background-depth-1: #ffffff;
+  --background-depth-0: #ffffff;
+  --background-page-bg: var(--background-depth-3);
+  --background-surface-on-bg: var(--background-depth-1);
+  --background-modal-or-menu-bg: var(--background-depth-1);
+  --background-menu-on-modal: var(--background-depth-0);
+
+  /* Foreground */
+  --foreground-default: #000000;
+  --foreground-slightly-muted: rgb(0 0 0 / 0.72);
+  --foreground-muted: rgb(0 0 0 / 0.54);
+  --foreground-disabled: rgb(0 0 0 / 0.36);
+  --foreground-filled-button-content: #ffffff;
+  --foreground-tooltip-background: rgb(0 0 0 / 0.8);
+  --foreground-interaction-handle: #ffffff;
+  --foreground-warning-foreground: #000000;
+
+  /* Interactive */
+  --interactive-primary-default: #512fc9;
+  --interactive-primary-hover: #4126a1;
+  --interactive-primary-pressed: #311c79;
+  --interactive-danger-default: #cc372d;
+  --interactive-danger-hover: #a32c24;
+  --interactive-danger-pressed: #7a211b;
+  --interactive-accent-link-default: #0073ba;
+  --interactive-accent-link-hover: #005c95;
+  --interactive-accent-link-pressed: #004570;
+  --interactive-accent-link-graphics: #0089de;
+  --interactive-success-default: #007d6b;
+  --interactive-success-hover: #006456;
+  --interactive-success-pressed: #004b40;
+  --interactive-success-graphics: #009681;
+  --interactive-alert-default: #ffab00;
+  --interactive-alert-hover: #cc8900;
+  --interactive-alert-pressed: #996700;
+
+  /* Interactive/Tonal */
+  --interactive-tonal-neutral-0: rgb(0 0 0 / 0.06);
+  --interactive-tonal-neutral-1: rgb(0 0 0 / 0.13);
+  --interactive-tonal-neutral-2: rgb(0 0 0 / 0.18);
+  --interactive-tonal-primary-0: rgb(81 47 201 / 0.1);
+  --interactive-tonal-primary-1: rgb(81 47 201 / 0.18);
+  --interactive-tonal-primary-2: rgb(81 47 201 / 0.25);
+  --interactive-tonal-danger-0: rgb(204 55 45 / 0.1);
+  --interactive-tonal-danger-1: rgb(204 55 45 / 0.18);
+  --interactive-tonal-danger-2: rgb(204 55 45 / 0.25);
+  --interactive-tonal-success-0: rgb(0 125 107 / 0.1);
+  --interactive-tonal-success-1: rgb(0 125 107 / 0.18);
+  --interactive-tonal-success-2: rgb(0 125 107 / 0.25);
+  --interactive-tonal-accent-informational-0: rgb(0 115 186 / 0.1);
+  --interactive-tonal-accent-informational-1: rgb(0 115 186 / 0.18);
+  --interactive-tonal-accent-informational-2: rgb(0 115 186 / 0.25);
+  --interactive-tonal-alert-0: rgb(255 171 0 / 0.1);
+  --interactive-tonal-alert-1: rgb(255 171 0 / 0.18);
+  --interactive-tonal-alert-2: rgb(255 171 0 / 0.25);
+
+  /* Data */
+  --data-purple-primary: #5531d4;
+  --data-purple-secondary: #6f4ced;
+  --data-purple-tertiary: #3d1bb2;
+  --data-wednesdays-primary: #a70daf;
+  --data-wednesdays-secondary: #dc37e5;
+  --data-wednesdays-tertiary: #6e0274;
+  --data-picton-primary: #006bb8;
+  --data-picton-secondary: #0089de;
+  --data-picton-tertiary: #004b89;
+  --data-sunflower-primary: #8f5f00;
+  --data-sunflower-secondary: #b27800;
+  --data-sunflower-tertiary: #704b00;
+  --data-caribbean-primary: #007562;
+  --data-caribbean-secondary: #009681;
+  --data-caribbean-tertiary: #005742;
+  --data-abbey-primary: #bf372e;
+  --data-abbey-secondary: #d4635b;
+  --data-abbey-tertiary: #9d0a00;
+  --data-cyan-primary: #007282;
+  --data-cyan-secondary: #1792a3;
+  --data-cyan-tertiary: #015c6e;
+  --data-grayscale-bright-white: rgb(0 0 0 / 0.55);
+  --data-grayscale-white: rgb(0 0 0 / 0.68);
+  --data-grayscale-bright-black: rgb(0 0 0 / 0.8);
+  --data-grayscale-black: rgb(0 0 0 / 0.89);
+
+  /* Brand */
+  --brand-logo: #512fc9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    /* Background */
+    --background-depth-4: #000000;
+    --background-depth-3: #0c143d;
+    --background-depth-2: #222c59;
+    --background-depth-1: #344179;
+    --background-depth-0: #4a5688;
+    --background-page-bg: var(--background-depth-3);
+    --background-surface-on-bg: var(--background-depth-2);
+    --background-modal-or-menu-bg: var(--background-depth-1);
+    --background-menu-on-modal: var(--background-depth-0);
+
+    /* Foreground */
+    --foreground-default: #ffffff;
+    --foreground-slightly-muted: rgb(255 255 255 / 0.72);
+    --foreground-muted: rgb(255 255 255 / 0.54);
+    --foreground-disabled: rgb(255 255 255 / 0.36);
+    --foreground-filled-button-content: #000000;
+    --foreground-tooltip-background: rgb(255 255 255 / 0.8);
+    --foreground-interaction-handle: #ffffff;
+    --foreground-warning-foreground: #000000;
+
+    /* Interactive */
+    --interactive-primary-default: #9f85ff;
+    --interactive-primary-hover: #b29dff;
+    --interactive-primary-pressed: #c5b6ff;
+    --interactive-danger-default: #ff6257;
+    --interactive-danger-hover: #ff8179;
+    --interactive-danger-pressed: #ffa19a;
+    --interactive-accent-link-default: #009eff;
+    --interactive-accent-link-hover: #33b1ff;
+    --interactive-accent-link-pressed: #66c5ff;
+    --interactive-accent-link-graphics: #009eff;
+    --interactive-success-default: #00bfa6;
+    --interactive-success-hover: #33ccb8;
+    --interactive-success-pressed: #66d9ca;
+    --interactive-success-graphics: #00bfa6;
+    --interactive-alert-default: #ffab00;
+    --interactive-alert-hover: #ffbc33;
+    --interactive-alert-pressed: #ffcd66;
+
+    /* Interactive/Tonal */
+    --interactive-tonal-neutral-0: rgb(255 255 255 / 0.07);
+    --interactive-tonal-neutral-1: rgb(255 255 255 / 0.13);
+    --interactive-tonal-neutral-2: rgb(255 255 255 / 0.18);
+    --interactive-tonal-primary-0: rgb(159 133 255 / 0.1);
+    --interactive-tonal-primary-1: rgb(159 133 255 / 0.18);
+    --interactive-tonal-primary-2: rgb(159 133 255 / 0.25);
+    --interactive-tonal-danger-0: rgb(255 98 87 / 0.1);
+    --interactive-tonal-danger-1: rgb(255 98 87 / 0.18);
+    --interactive-tonal-danger-2: rgb(255 98 87 / 0.25);
+    --interactive-tonal-success-0: rgb(0 191 166 / 0.1);
+    --interactive-tonal-success-1: rgb(0 191 166 / 0.18);
+    --interactive-tonal-success-2: rgb(0 191 166 / 0.25);
+    --interactive-tonal-accent-informational-0: rgb(0 158 255 / 0.1);
+    --interactive-tonal-accent-informational-1: rgb(0 158 255 / 0.18);
+    --interactive-tonal-accent-informational-2: rgb(0 158 255 / 0.25);
+    --interactive-tonal-alert-0: rgb(255 171 0 / 0.1);
+    --interactive-tonal-alert-1: rgb(255 171 0 / 0.18);
+    --interactive-tonal-alert-2: rgb(255 171 0 / 0.25);
+
+    /* Data */
+    --data-purple-primary: #9f85ff;
+    --data-purple-secondary: #7d59ff;
+    --data-purple-tertiary: #b9a6ff;
+    --data-wednesdays-primary: #f74dff;
+    --data-wednesdays-secondary: #d50de0;
+    --data-wednesdays-tertiary: #fa96ff;
+    --data-picton-primary: #009eff;
+    --data-picton-secondary: #007cc9;
+    --data-picton-tertiary: #7bcdff;
+    --data-sunflower-primary: #ffab00;
+    --data-sunflower-secondary: #ac7400;
+    --data-sunflower-tertiary: #ffd98c;
+    --data-caribbean-primary: #00bfa6;
+    --data-caribbean-secondary: #008774;
+    --data-caribbean-tertiary: #2effd5;
+    --data-abbey-primary: #ff6257;
+    --data-abbey-secondary: #db3f34;
+    --data-abbey-tertiary: #ff948d;
+    --data-cyan-primary: #00d3f0;
+    --data-cyan-secondary: #009cb1;
+    --data-cyan-tertiary: #74eeff;
+    --data-grayscale-bright-white: rgb(255 255 255 / 0.89);
+    --data-grayscale-white: rgb(255 255 255 / 0.78);
+    --data-grayscale-bright-black: rgb(255 255 255 / 0.61);
+    --data-grayscale-black: rgb(255 255 255 / 0.46);
+
+    /* Brand */
+    --brand-logo: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Background */
+  --background-depth-4: #000000;
+  --background-depth-3: #0c143d;
+  --background-depth-2: #222c59;
+  --background-depth-1: #344179;
+  --background-depth-0: #4a5688;
+  --background-page-bg: var(--background-depth-3);
+  --background-surface-on-bg: var(--background-depth-2);
+  --background-modal-or-menu-bg: var(--background-depth-1);
+  --background-menu-on-modal: var(--background-depth-0);
+
+  /* Foreground */
+  --foreground-default: #ffffff;
+  --foreground-slightly-muted: rgb(255 255 255 / 0.72);
+  --foreground-muted: rgb(255 255 255 / 0.54);
+  --foreground-disabled: rgb(255 255 255 / 0.36);
+  --foreground-filled-button-content: #000000;
+  --foreground-tooltip-background: rgb(255 255 255 / 0.8);
+  --foreground-interaction-handle: #ffffff;
+  --foreground-warning-foreground: #000000;
+
+  /* Interactive */
+  --interactive-primary-default: #9f85ff;
+  --interactive-primary-hover: #b29dff;
+  --interactive-primary-pressed: #c5b6ff;
+  --interactive-danger-default: #ff6257;
+  --interactive-danger-hover: #ff8179;
+  --interactive-danger-pressed: #ffa19a;
+  --interactive-accent-link-default: #009eff;
+  --interactive-accent-link-hover: #33b1ff;
+  --interactive-accent-link-pressed: #66c5ff;
+  --interactive-accent-link-graphics: #009eff;
+  --interactive-success-default: #00bfa6;
+  --interactive-success-hover: #33ccb8;
+  --interactive-success-pressed: #66d9ca;
+  --interactive-success-graphics: #00bfa6;
+  --interactive-alert-default: #ffab00;
+  --interactive-alert-hover: #ffbc33;
+  --interactive-alert-pressed: #ffcd66;
+
+  /* Interactive/Tonal */
+  --interactive-tonal-neutral-0: rgb(255 255 255 / 0.07);
+  --interactive-tonal-neutral-1: rgb(255 255 255 / 0.13);
+  --interactive-tonal-neutral-2: rgb(255 255 255 / 0.18);
+  --interactive-tonal-primary-0: rgb(159 133 255 / 0.1);
+  --interactive-tonal-primary-1: rgb(159 133 255 / 0.18);
+  --interactive-tonal-primary-2: rgb(159 133 255 / 0.25);
+  --interactive-tonal-danger-0: rgb(255 98 87 / 0.1);
+  --interactive-tonal-danger-1: rgb(255 98 87 / 0.18);
+  --interactive-tonal-danger-2: rgb(255 98 87 / 0.25);
+  --interactive-tonal-success-0: rgb(0 191 166 / 0.1);
+  --interactive-tonal-success-1: rgb(0 191 166 / 0.18);
+  --interactive-tonal-success-2: rgb(0 191 166 / 0.25);
+  --interactive-tonal-accent-informational-0: rgb(0 158 255 / 0.1);
+  --interactive-tonal-accent-informational-1: rgb(0 158 255 / 0.18);
+  --interactive-tonal-accent-informational-2: rgb(0 158 255 / 0.25);
+  --interactive-tonal-alert-0: rgb(255 171 0 / 0.1);
+  --interactive-tonal-alert-1: rgb(255 171 0 / 0.18);
+  --interactive-tonal-alert-2: rgb(255 171 0 / 0.25);
+
+  /* Data */
+  --data-purple-primary: #9f85ff;
+  --data-purple-secondary: #7d59ff;
+  --data-purple-tertiary: #b9a6ff;
+  --data-wednesdays-primary: #f74dff;
+  --data-wednesdays-secondary: #d50de0;
+  --data-wednesdays-tertiary: #fa96ff;
+  --data-picton-primary: #009eff;
+  --data-picton-secondary: #007cc9;
+  --data-picton-tertiary: #7bcdff;
+  --data-sunflower-primary: #ffab00;
+  --data-sunflower-secondary: #ac7400;
+  --data-sunflower-tertiary: #ffd98c;
+  --data-caribbean-primary: #00bfa6;
+  --data-caribbean-secondary: #008774;
+  --data-caribbean-tertiary: #2effd5;
+  --data-abbey-primary: #ff6257;
+  --data-abbey-secondary: #db3f34;
+  --data-abbey-tertiary: #ff948d;
+  --data-cyan-primary: #00d3f0;
+  --data-cyan-secondary: #009cb1;
+  --data-cyan-tertiary: #74eeff;
+  --data-grayscale-bright-white: rgb(255 255 255 / 0.89);
+  --data-grayscale-white: rgb(255 255 255 / 0.78);
+  --data-grayscale-bright-black: rgb(255 255 255 / 0.61);
+  --data-grayscale-black: rgb(255 255 255 / 0.46);
+
+  /* Brand */
+  --brand-logo: #ffffff;
+}
