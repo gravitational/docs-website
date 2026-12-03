@@ -45,7 +45,7 @@ const getLinkError = (href: string, canonical: boolean): string | undefined => {
     // are expanded before this rule runs, so their links are subject to the
     // same requirement.
     if (isRelativeLink(href) || isAbsoluteDocsUrl(href)) {
-      return `${href} must be an absolute docs path (e.g., /installation/) because this page is copied to every docs version (see server/canonical-pages.ts in gravitational/docs-website)`;
+      return `${href} must be an absolute docs path (e.g., /installation/) because this page is copied to every docs version (see canonical-pages.json in gravitational/docs-website)`;
     }
     return;
   }

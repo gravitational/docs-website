@@ -4,7 +4,7 @@ import { createRequire } from "module";
 import { join, resolve, dirname } from "path";
 import { glob } from "glob";
 import { parseSkillMarkdown } from "../server/parse-skill-md";
-import { canonicalPages } from "../server/canonical-pages";
+import { getCanonicalPages } from "../server/canonical-pages";
 import {
   createIconSubset,
   extractIconNames,
@@ -87,11 +87,11 @@ writeVersions();
 
 // Make sure canonical pages are the same in every version by copying them from
 // the default version. Canonical pages must use site-absolute links so they 
-// resolve in every version. See server/canonical-pages.ts.
+// resolve in every version. See canonical-pages.json.
 const versionsToOverride = getVersionNames().filter(
   (v) => v !== defaultVersion
 );
-canonicalPages.forEach((page) => {
+getCanonicalPages().forEach((page) => {
   const source = resolve("content", defaultVersion, "docs/pages", page);
   if (!existsSync(source)) {
     throw new Error(

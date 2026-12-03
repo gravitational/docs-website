@@ -16,7 +16,7 @@ const getReasons = (value: string, path: string) => {
 };
 
 const canonicalReason = (prefix: string, href: string) =>
-  `${prefix} ${href} must be an absolute docs path (e.g., /installation/) because this page is copied to every docs version (see server/canonical-pages.ts in gravitational/docs-website)`;
+  `${prefix} ${href} must be an absolute docs path (e.g., /installation/) because this page is copied to every docs version (see canonical-pages.json in gravitational/docs-website)`;
 
 describe("server/lint-absolute-docs-links", () => {
   interface testCase {
