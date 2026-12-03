@@ -31,7 +31,7 @@ jobs:
         role-to-assume: ${{ env.IAM_ROLE }}
 
     - name: Get Amplify Preview URL
-      uses: gravitational/shared-workflows/tools/amplify-preview@34d7b6ee7f6d1d86c889ef66e67b876258354421 # tools/amplify-preview/v0.0.8
+      uses: gravitational/shared-workflows/tools/amplify-preview@69fda6234cb598d685094b73c14059f291904c7f # tools/amplify-preview/v0.0.9
       id: amplify_preview
       with:
         app_ids: ${{ env.AMPLIFY_APP_IDS }}
