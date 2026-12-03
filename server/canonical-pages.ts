@@ -21,13 +21,19 @@ import { loadJson } from "./json";
 
 export const CANONICAL_PAGES_FILENAME = "canonical-pages.json";
 
+// Entries should be relative .mdx paths, e.g. "page.mdx" or installation/installation.mdx"
+const SEGMENT = String.raw`\w[\w-]*(?:\.[\w-]+)*`;
+const CANONICAL_PAGE_ENTRY = new RegExp(
+  String.raw`^(?!docs/|pages/)(?:${SEGMENT}/)*${SEGMENT}\.mdx$`,
+);
+
+const isValidPageEntry = (value: unknown): value is string =>
+  typeof value === "string" && CANONICAL_PAGE_ENTRY.test(value);
+
 // parseCanonicalPages validates the contents of canonical-pages.json and returns
-// the list of canonical page paths relative to the docs/pages directory of a version
+// the list of canonical page paths relative to the docs/pages directory of a version.
 export const parseCanonicalPages = (pages: unknown): Array<string> => {
-  if (
-    !Array.isArray(pages) ||
-    !pages.every((page) => typeof page === "string" && page.endsWith(".mdx"))
-  ) {
+  if (!Array.isArray(pages) || !pages.every(isValidPageEntry)) {
     throw new Error(
       `${CANONICAL_PAGES_FILENAME} must contain an array of *.mdx paths relative to the docs/pages directory of a version, e.g. ["upcoming-releases.mdx"]`,
     );

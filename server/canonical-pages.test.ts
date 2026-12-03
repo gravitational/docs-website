@@ -1,9 +1,5 @@
 import { describe, expect, test } from "@jest/globals";
-import {
-  getCanonicalPages,
-  isCanonicalPage,
-  parseCanonicalPages,
-} from "./canonical-pages";
+import { isCanonicalPage, parseCanonicalPages } from "./canonical-pages";
 
 describe("server/canonical-pages", () => {
   describe("parseCanonicalPages", () => {
@@ -19,6 +15,18 @@ describe("server/canonical-pages", () => {
       { description: "a non-string entry", config: [1] },
       { description: "an entry that is not an mdx file", config: ["a.md"] },
       { description: "undefined", config: undefined },
+      {
+        description: "an entry with a leading dot",
+        config: { pages: ["./a.mdx"] },
+      },
+      {
+        description: "an entry with a leading slash",
+        config: { pages: ["/a.mdx"] },
+      },
+      {
+        description: "a typo within an entry",
+        config: { pages: ["a..mdx"] },
+      },
     ])("throws on $description", ({ config }) => {
       expect(() => parseCanonicalPages(config)).toThrow(
         "canonical-pages.json must contain",
