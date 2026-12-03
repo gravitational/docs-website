@@ -23,18 +23,10 @@ export default function pluginRedirectsJSON() {
           `Wrote combined list of redirects across all docs versions to ${outPath}, including ${redirects.length} redirects.`,
         );
       } catch (error: Error | unknown) {
-        const YELLOW = "\x1b[33m";
-        const RESET = "\x1b[0m";
         if (error instanceof Error) {
-          console.log(
-            `${YELLOW}[WARNING]${RESET} Failed writing ${outPath}:`,
-            error.message,
-          );
+          throw new Error(`Cannot write ${outPath}: ${error.message}`);
         } else {
-          console.log(
-            `${YELLOW}[WARNING]${RESET} Failed writing ${outPath}:`,
-            error,
-          );
+          throw new Error(`Cannot write ${outPath}: ${String(error)}`);
         }
       }
     },
