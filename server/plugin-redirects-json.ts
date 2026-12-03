@@ -2,6 +2,10 @@ import { writeFile } from "fs/promises";
 import { join } from "path";
 import { getRedirects } from "./redirects";
 
+interface postBuildProps {
+  outDir: string;
+}
+
 // pluginRedirectsJSON adds a file called redirects.json to the static
 // directory. The file contains a list of all redirects configured for each
 // version of the docs site. This allows clients such as HTTP edge servers to
@@ -9,8 +13,8 @@ import { getRedirects } from "./redirects";
 export default function pluginRedirectsJSON() {
   return {
     name: "plugin-redirects-json",
-    async postBuild() {
-      const outPath = join("build", "redirects.json");
+    async postBuild({ outDir }: postBuildProps) {
+      const outPath = join(outDir, "redirects.json");
       const redirects = getRedirects();
 
       try {
