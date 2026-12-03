@@ -1,6 +1,6 @@
 import { lintRule } from "unified-lint-rule";
 import { visit } from "unist-util-visit";
-import type { Link } from "mdast";
+import type { Definition, Link } from "mdast";
 import type { MdxAnyElement } from "./types-unist";
 import type { Node } from "unist";
 
@@ -17,7 +17,7 @@ const isMdxComponentWithHref = (node: Node): node is MdxAnyElement => {
 };
 
 const isAbsoluteDocsUrl = (href: string): boolean =>
-  href.startsWith("https://goteleport.com/docs/");
+  href.startsWith("https://goteleport.com/docs");
 
 // isSiteAbsolutePath return true if href is an absolute path on the docs site,
 // e.g. /installation/. Protocol-relative urls (//example.com) are external.
@@ -65,6 +65,17 @@ export const remarkLintTeleportDocsLinks = lintRule(
         const error = getLinkError((node as Link).url, canonical);
         if (error) {
           vfile.message(`Link reference ${error}`, node.position);
+        }
+        return;
+      }
+
+      // Reference-style links ([text][id], text[], and [text]) are
+      // linkReference nodes without an URL. The URL is in the matching
+      // definition node, e.g. [id]: ./page.mdx, so check that instead.
+      if (node.type == "definition") {
+        const error = getLinkError((node as Definition).url, canonical);
+        if (error) {
+          vfile.message(`Link definition ${error}`, node.position);
         }
         return;
       }

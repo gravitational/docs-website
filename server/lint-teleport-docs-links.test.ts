@@ -75,6 +75,20 @@ describe("server/lint-absolute-docs-links", () => {
       ],
     },
     {
+      description: "reference link with a site-absolute definition",
+      input: "See [Install][target]. \n\n[target]: /installation/",
+      path: regularPagePath,
+      expected: [
+        "Link definition /installation/ must be a relative link to an *.mdx page",
+      ],
+    },
+    {
+      description: "reference link with a relative definition",
+      input: "See [Install][target]\n\n[target]: ../installation.mdx",
+      path: regularPagePath,
+      expected: [],
+    },
+    {
       description: "allowed links on a regular page",
       input: `[a](./installation.mdx) [b](./example.mdx#section) [c](#anchor) [d](https://semver.org) [e](//example.com) [f](mailto:docs@example.com)`,
       path: regularPagePath,
@@ -106,6 +120,31 @@ describe("server/lint-absolute-docs-links", () => {
     {
       description: "allowed links on a canonical page",
       input: `[a](/installation/) [b](/installation/#section) [c](#anchor) [d](https://semver.org) <a href='/upcoming-releases'>here</a>`,
+      path: canonicalPagePath,
+      expected: [],
+    },
+    {
+      description:
+        "full reference link with a relative definition on a canonical page",
+      input: "See  [Install][target]. \n\n[target]: ./installation.mdx",
+      path: canonicalPagePath,
+      expected: [canonicalReason("Link definition", "./installation.mdx")],
+    },
+    {
+      description:
+        "collapsed and shortcut reference links with relative definitions on a canonical page",
+      input:
+        "See [FAQ][] and [shortcut].\n\n[faq]: ../faq.mdx\n[shortcut]: ./shortcut.mdx",
+      path: canonicalPagePath,
+      expected: [
+        canonicalReason("Link definition", "../faq.mdx"),
+        canonicalReason("Link definition", "./shortcut.mdx"),
+      ],
+    },
+    {
+      description:
+        "reference link with an absolute definition on a canonical page",
+      input: "See [Install][target]. \n\n[target]: /installation/",
       path: canonicalPagePath,
       expected: [],
     },
