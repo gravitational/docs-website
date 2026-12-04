@@ -1,19 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { userEvent, within } from "storybook/test";
 import { expect } from "storybook/test";
+import type { ComponentProps } from "react";
 import Checklist, { ChecklistItem, ChecklistStep } from "./Checklist";
+import { withLinkTarget } from "./LinkTarget";
 import { collectEvents } from "@site/src/utils/analytics";
 
 const STORAGE_KEY = "checklist:storybook";
+
+// Mirrors the `a` mapping in src/theme/MDXComponents, which wraps MDXA the same way.
+const A = withLinkTarget((props: ComponentProps<"a">) => <a {...props} />);
 
 const ChecklistExample = () => (
   <Checklist id="storybook">
     <ChecklistStep title="Setup" videoId="9zo1mV2uZKE">
       <ChecklistItem timestamp={42}>
-        Update required <a href="#security-contacts">security contacts</a>
+        Update required <A href="#security-contacts">security contacts</A>
       </ChecklistItem>
       <ChecklistItem timestamp={95}>
-        Establish a <a href="#break-glass">break-glass access plan</a>
+        Establish a <A href="#break-glass">break-glass access plan</A>
       </ChecklistItem>
     </ChecklistStep>
     <ChecklistStep title="Single Sign-On" videoId="9zo1mV2uZKE">
@@ -161,6 +166,28 @@ export const PlayFromTimestamp: Story = {
       // stay the same.
       expect(canvasElement.querySelector("iframe")).toBe(player);
       expect(player?.getAttribute("src")).toContain("start=42");
+    });
+  },
+};
+
+export const LinksOpenInNewTab: Story = {
+  render: () => (
+    <>
+      <ChecklistExample />
+      <A href="#outside">Outside link</A>
+    </>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    await step("Links in checklist items open in a new tab", async () => {
+      const link = canvas.getByRole("link", { name: "security contacts" });
+      expect(link).toHaveAttribute("target", "_blank");
+    });
+
+    await step("Links outside the checklist are unchanged", async () => {
+      const link = canvas.getByRole("link", { name: "Outside link" });
+      expect(link).not.toHaveAttribute("target");
     });
   },
 };

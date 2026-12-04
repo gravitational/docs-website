@@ -36,6 +36,7 @@ import Callout from "@site/src/components/Callout";
 import FAQSection from "@site/src/components/FAQSection";
 import SkillsTable from "@site/src/components/SkillsTable/SkillsTable";
 import SkillsBanner from "@site/src/components/SkillsBanner/SkillsBanner";
+import { withLinkTarget } from "@site/src/components/Checklist/LinkTarget";
 
 const MDXComponents: MDXComponentsObject = {
   ...OriginalMDXComponents,
@@ -48,7 +49,7 @@ const MDXComponents: MDXComponentsObject = {
   Tabs,
   Tile,
   TileGrid,
-  a: MDXA,
+  a: withLinkTarget(MDXA),
   Admonition,
   code: Code,
   codeline: CodeLine,
