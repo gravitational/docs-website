@@ -4,6 +4,7 @@ import { createRequire } from "module";
 import { join, resolve, dirname } from "path";
 import { glob } from "glob";
 import { parseSkillMarkdown } from "../server/parse-skill-md";
+import { getCanonicalPages } from "../server/canonical-pages";
 import {
   createIconSubset,
   extractIconNames,
@@ -84,22 +85,29 @@ versions.forEach((version) => {
 
 writeVersions();
 
-// Make sure the upcoming releases page is the same on all 3 branches.
+// Make sure canonical pages are the same in every version by copying them from
+// the default version. Canonical pages must use site-absolute links so they 
+// resolve in every version. See canonical-pages.json.
 const versionsToOverride = getVersionNames().filter(
   (v) => v !== defaultVersion
 );
-const defaultUpcomingReleases = resolve(
-  "content",
-  defaultVersion,
-  "docs/pages/upcoming-releases.mdx"
-);
-versionsToOverride.forEach((version) => {
-  const destination =
-    version === currentVersion
-      ? resolve(DOCS_CURRENT_ROOT, "upcoming-releases.mdx")
-      : resolve(DOCS_PAGES_ROOT, `version-${version}`, "upcoming-releases.mdx");
+getCanonicalPages().forEach((page) => {
+  const source = resolve("content", defaultVersion, "docs/pages", page);
+  if (!existsSync(source)) {
+    throw new Error(
+      `Canonical page ${page} does not exist in default version ${defaultVersion}`,
+    );
+  }
 
-  copyFileSync(defaultUpcomingReleases, destination);
+  versionsToOverride.forEach((version) => {
+    const destination = 
+    version === currentVersion
+     ? resolve(DOCS_CURRENT_ROOT, page)
+      : resolve(DOCS_PAGES_ROOT, `version-${version}`, page);
+
+      mkdirSync(dirname(destination), { recursive: true });
+      copyFileSync(source, destination);
+  });
 });
 
 // Allow the Docusaurus MermaidJS plugin to import custom icons from a local
