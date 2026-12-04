@@ -4,9 +4,9 @@ import Integrations from "./Integrations";
 import snowflakeSvg from "@site/src/components/Icon/teleport-svg/snowflake.svg";
 
 const filters = [
-  { name: "Users & Login", id: "users-login" },
-  { name: "CI/CD & Automation", id: "ci-cd" },
-  { name: "Observability", id: "observability" },
+  { name: "Users & Login", tag: "users-login" },
+  { name: "CI/CD & Automation", tag: "ci-cd" },
+  { name: "Observability", tag: "observability" },
 ];
 
 const integrations = [

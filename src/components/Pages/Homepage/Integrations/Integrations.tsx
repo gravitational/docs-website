@@ -7,7 +7,7 @@ import Icon from "@site/src/components/Icon";
 import SearchInput from "@site/src/components/SearchInput";
 import FilterDropdown from "./FilterDropdown";
 import {
-  ALL_FILTER_ID,
+  ALL_FILTER_TAG,
   countIntegrationsByFilter,
   filterIntegrations,
   type IntegrationFilter,
@@ -19,7 +19,7 @@ interface Integration {
   href?: string;
   iconColor?: string;
   iconComponent: any;
-  // Ids of the filters this integration belongs to
+  // Tags of the filters this integration belongs to
   tags?: string[];
 }
 
@@ -42,7 +42,7 @@ interface IntegrationsProps {
   // Display a search input that filters integrations by title and description
   enableSearch?: boolean;
   // Categories shown in a dropdown, along with the number of integrations
-  // in each. Selecting one shows only the integrations tagged with its id.
+  // in each. Selecting one shows only the integrations with the specific tag.
   // Integrations without a matching tag are listed under "Other".
   filters: IntegrationFilter[];
 }
@@ -138,17 +138,17 @@ const Integrations: React.FC<IntegrationsProps> = ({
   filters = [],
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedFilterId, setSelectedFilterId] = useState(ALL_FILTER_ID);
+  const [selectedFilterTag, setSelectedFilterTag] = useState(ALL_FILTER_TAG);
 
   // "All" followed by each category with its number of integrations matching
   // the search, and "Other" for integrations outside the categories.
   // Categories without any integrations are left out.
   const filterOptions = useMemo(
     () => [
-      { value: ALL_FILTER_ID, label: "All" },
+      { value: ALL_FILTER_TAG, label: "All" },
       ...countIntegrationsByFilter(integrations, filters, searchQuery).map(
         (filter) => ({
-          value: filter.id,
+          value: filter.tag,
           label: `${filter.name} (${filter.count})`,
         }),
       ),
@@ -161,10 +161,10 @@ const Integrations: React.FC<IntegrationsProps> = ({
     () =>
       filterIntegrations(integrations, {
         query: searchQuery,
-        filterId: selectedFilterId,
+        filterTag: selectedFilterTag,
         filters,
       }),
-    [integrations, searchQuery, selectedFilterId, filters],
+    [integrations, searchQuery, selectedFilterTag, filters],
   );
 
   return (
@@ -195,8 +195,8 @@ const Integrations: React.FC<IntegrationsProps> = ({
                 className={styles.filter}
                 triggerClassName={styles.filterTrigger}
                 options={filterOptions}
-                value={selectedFilterId}
-                onChange={setSelectedFilterId}
+                value={selectedFilterTag}
+                onChange={setSelectedFilterTag}
                 label="Filter integrations by category"
               />
             )}

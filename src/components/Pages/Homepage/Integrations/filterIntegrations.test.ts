@@ -1,7 +1,7 @@
 import { describe, expect, test } from "@jest/globals";
 import {
-  ALL_FILTER_ID,
-  OTHER_FILTER_ID,
+  ALL_FILTER_TAG,
+  OTHER_FILTER_TAG,
   countIntegrationsByFilter,
   filterIntegrations,
   matchesFilter,
@@ -9,9 +9,9 @@ import {
 } from "./filterIntegrations";
 
 const filters = [
-  { name: "Users & Login", id: "users-login" },
-  { name: "Databases", id: "databases" },
-  { name: "Observability", id: "observability" },
+  { name: "Users & Login", tag: "users-login" },
+  { name: "Databases", tag: "databases" },
+  { name: "Observability", tag: "observability" },
 ];
 
 const integrations = [
@@ -47,7 +47,7 @@ describe("matchesQuery", () => {
 describe("matchesFilter", () => {
   test("every integration matches the all filter", () => {
     expect(
-      integrations.every((i) => matchesFilter(i, ALL_FILTER_ID, filters)),
+      integrations.every((i) => matchesFilter(i, ALL_FILTER_TAG, filters)),
     ).toBe(true);
   });
 
@@ -60,7 +60,7 @@ describe("matchesFilter", () => {
   test("the other filter matches integrations outside the filters", () => {
     expect(
       integrations
-        .filter((i) => matchesFilter(i, OTHER_FILTER_ID, filters))
+        .filter((i) => matchesFilter(i, OTHER_FILTER_TAG, filters))
         .map((i) => i.title),
     ).toEqual(["Untagged", "Typo"]);
   });
@@ -80,7 +80,7 @@ describe("filterIntegrations", () => {
   test("filters by tag, keeping the original order", () => {
     expect(
       titles(
-        filterIntegrations(integrations, { filterId: "databases", filters }),
+        filterIntegrations(integrations, { filterTag: "databases", filters }),
       ),
     ).toEqual(["PostgreSQL", "Amazon RDS"]);
   });
@@ -89,7 +89,7 @@ describe("filterIntegrations", () => {
     expect(
       titles(
         filterIntegrations(integrations, {
-          filterId: "users-login",
+          filterTag: "users-login",
           query: "amazon",
           filters,
         }),
@@ -101,7 +101,7 @@ describe("filterIntegrations", () => {
     expect(
       titles(
         filterIntegrations(integrations, {
-          filterId: OTHER_FILTER_ID,
+          filterTag: OTHER_FILTER_TAG,
           filters,
         }),
       ),
@@ -110,7 +110,7 @@ describe("filterIntegrations", () => {
 
   test("returns nothing for a filter without integrations", () => {
     expect(
-      filterIntegrations(integrations, { filterId: "observability", filters }),
+      filterIntegrations(integrations, { filterTag: "observability", filters }),
     ).toEqual([]);
   });
 });
@@ -118,24 +118,24 @@ describe("filterIntegrations", () => {
 describe("countIntegrationsByFilter", () => {
   test("counts integrations per filter, adds other and omits empty filters", () => {
     expect(countIntegrationsByFilter(integrations, filters)).toEqual([
-      { name: "Users & Login", id: "users-login", count: 2 },
-      { name: "Databases", id: "databases", count: 2 },
-      { name: "Other", id: OTHER_FILTER_ID, count: 2 },
+      { name: "Users & Login", tag: "users-login", count: 2 },
+      { name: "Databases", tag: "databases", count: 2 },
+      { name: "Other", tag: OTHER_FILTER_TAG, count: 2 },
     ]);
   });
 
   test("counts only integrations matching the search query", () => {
     expect(countIntegrationsByFilter(integrations, filters, "amazon")).toEqual([
-      { name: "Users & Login", id: "users-login", count: 1 },
-      { name: "Databases", id: "databases", count: 1 },
-      { name: "Other", id: OTHER_FILTER_ID, count: 0 },
+      { name: "Users & Login", tag: "users-login", count: 1 },
+      { name: "Databases", tag: "databases", count: 1 },
+      { name: "Other", tag: OTHER_FILTER_TAG, count: 0 },
     ]);
   });
 
   test("omits other when every integration belongs to a filter", () => {
     expect(
       countIntegrationsByFilter(integrations.slice(0, 3), filters).map(
-        (f) => f.id,
+        (f) => f.tag,
       ),
     ).toEqual(["users-login", "databases"]);
   });

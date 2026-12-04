@@ -1,8 +1,8 @@
 // Helpers for the search and category filtering
 
-// Reserved filter ids
-export const ALL_FILTER_ID = "__all__";
-export const OTHER_FILTER_ID = "__other__";
+// Reserved filter tags
+export const ALL_FILTER_TAG = "__all__";
+export const OTHER_FILTER_TAG = "__other__";
 
 export const OTHER_FILTER_NAME = "Other";
 
@@ -10,7 +10,7 @@ export interface IntegrationFilter {
   // Label shown in the category dropdown
   name: string;
   // Matched against the `tags` of each integration
-  id: string;
+  tag: string;
 }
 
 export interface FilterableIntegration {
@@ -39,13 +39,13 @@ export const matchesQuery = (
 // catches integrations without tags, or whose tags match none of the filters.
 export const matchesFilter = (
   integration: FilterableIntegration,
-  filterId: string,
+  filterTag: string,
   filters: IntegrationFilter[],
 ): boolean => {
-  if (filterId === ALL_FILTER_ID) return true;
-  if (filterId === OTHER_FILTER_ID)
-    return !filters.some((filter) => integration.tags?.includes(filter.id));
-  return !!integration.tags?.includes(filterId);
+  if (filterTag === ALL_FILTER_TAG) return true;
+  if (filterTag === OTHER_FILTER_TAG)
+    return !filters.some((filter) => integration.tags?.includes(filter.tag));
+  return !!integration.tags?.includes(filterTag);
 };
 
 // Returns the integrations that belong to the selected filter and match the search query.
@@ -53,13 +53,13 @@ export const filterIntegrations = <T extends FilterableIntegration>(
   integrations: T[],
   {
     query = "",
-    filterId = ALL_FILTER_ID,
+    filterTag = ALL_FILTER_TAG,
     filters = [],
-  }: { query?: string; filterId?: string; filters?: IntegrationFilter[] },
+  }: { query?: string; filterTag?: string; filters?: IntegrationFilter[] },
 ): T[] =>
   integrations.filter(
     (integration) =>
-      matchesFilter(integration, filterId, filters) &&
+      matchesFilter(integration, filterTag, filters) &&
       matchesQuery(integration, query),
   );
 
@@ -77,16 +77,16 @@ export const countIntegrationsByFilter = (
   const matching = integrations.filter((integration) =>
     matchesQuery(integration, query),
   );
-  return [...filters, { name: OTHER_FILTER_NAME, id: OTHER_FILTER_ID }]
+  return [...filters, { name: OTHER_FILTER_NAME, tag: OTHER_FILTER_TAG }]
     .filter((filter) =>
       integrations.some((integration) =>
-        matchesFilter(integration, filter.id, filters),
+        matchesFilter(integration, filter.tag, filters),
       ),
     )
     .map((filter) => ({
       ...filter,
       count: matching.filter((integration) =>
-        matchesFilter(integration, filter.id, filters),
+        matchesFilter(integration, filter.tag, filters),
       ).length,
     }));
 };
