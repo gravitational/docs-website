@@ -1,4 +1,5 @@
 import { VFile, VFileOptions } from "vfile";
+import type { Image, Link, Paragraph } from "mdast";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 import { remark } from "remark";
@@ -11,7 +12,11 @@ import remarkIncludes, {
   parseParamDefaults,
   resolveParamValue,
 } from "../server/remark-includes";
-import { updatePathsInIncludesTests } from "../server/asset-path-helpers";
+import {
+  getRootDir,
+  updatePathsInIncludes,
+  updatePathsInIncludesTests,
+} from "../server/asset-path-helpers";
 
 import { describe, expect, test } from "@jest/globals";
 
@@ -56,6 +61,32 @@ const transformerAsJSON = (
 };
 
 describe("server/remark-includes", () => {
+  test.each([
+    "docs/guides/setup/page.mdx",
+    "versioned_docs/version-18.x/guides/setup/page.mdx",
+  ])("rebases a rooted partial's link and image for %s", (pagePath) => {
+    const vfile = new VFile({ path: resolve(pagePath) });
+    const link: Link = {
+      type: "link",
+      url: "../installation.mdx",
+      children: [],
+    };
+    const image: Image = { type: "image", url: "../installation.png" };
+
+    const node: Paragraph = { type: "paragraph", children: [link, image] };
+    updatePathsInIncludes({
+      node,
+      versionRootDir: getRootDir(vfile),
+      includePath: "/docs/pages/includes/partial.mdx",
+      vfile,
+    });
+
+    expect([link.url, image.url]).toEqual([
+      "../../installation.mdx",
+      "../../installation.png",
+    ]);
+  });
+
   test("Returns correct warnings on lint", () => {
     const value = readFileSync(
       resolve("server/fixtures/includes-source.mdx"),
@@ -523,6 +554,18 @@ boundary" section.
 Here is an image showing a successful installation:
 
 [Successful installation](../installation.png)
+`,
+      },
+      {
+        includingPage: `(!/include-relative-link.mdx!)`,
+        description:
+          "rooted partial path still rebases relative links onto the including page",
+        path: "server/fixtures/dir/dir2/below.mdx",
+        expected: `Check out our [instructions](../../installation.mdx).
+
+Here is an image showing a successful installation:
+
+[Successful installation](../../installation.png)
 `,
       },
     ];
