@@ -12,6 +12,7 @@ import {
 import Icon from "../Icon";
 import YouTubeEmbed from "../YouTubeEmbed";
 import styles from "./Checklist.module.css";
+import { LinkTargetContext } from "./LinkTarget";
 
 type ChecklistItemProps = {
   // Video timestamp in seconds that the item's play button jumps to.
@@ -279,7 +280,9 @@ const Checklist: React.FC<ChecklistProps> = ({ id, children }) => {
                                 checked={isChecked}
                                 onChange={() => toggleItem(key)}
                               />
-                              <span>{item.children}</span>
+                              <LinkTargetContext.Provider value="_blank">
+                                <span>{item.children}</span>
+                              </LinkTargetContext.Provider>
                             </label>
                             {playLabel && step.videoId && (
                               <button
