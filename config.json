@@ -7,12 +7,12 @@
     },
     {
       "name": "18.x",
-      "branch": "branch/v18",
-      "isDefault": true
+      "branch": "branch/v18"
     },
     {
       "name": "19.x",
-      "branch": "branch/v19"
+      "branch": "branch/v19",
+      "isDefault": true
     },
     {
       "name": "20.x",
