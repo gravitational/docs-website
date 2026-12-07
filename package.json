@@ -144,7 +144,15 @@
     "**/sockjs/uuid": "11.1.1",
     "tinypool": "2.1.2",
     "katex": "0.18.2",
-    "**/@storybook/builder-webpack5/webpack-dev-middleware": "7.4.6"
+    "**/@storybook/builder-webpack5/webpack-dev-middleware": "7.4.6",
+    "websocket-driver": "0.8.3",
+    "**/jest-config/glob": "14.0.6",
+    "**/@jest/reporters/glob": "14.0.6",
+    "**/jest-runtime/glob": "14.0.6",
+    "**/babel-plugin-istanbul/**/glob": "14.0.6",
+    "**/babel-plugin-istanbul/**/minimatch": "11.0.8",
+    "**/unified-args/**/glob": "14.0.6",
+    "**/@npmcli/map-workspaces/minimatch": "11.0.8"
   },
   "browserslist": {
     "production": [
