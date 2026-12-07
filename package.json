@@ -109,7 +109,7 @@
     "micromark-extension-frontmatter": "^2.0.0",
     "micromark-extension-gfm": "^3.0.0",
     "micromark-extension-mdxjs": "^3.0.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-loader": "^8.2.2",
     "prettier": "^3.10.1",
     "rehype-stringify": "^10.0.1",
