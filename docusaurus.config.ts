@@ -42,6 +42,7 @@ import { fetchVideoMeta } from "./server/youtube-meta";
 import { getFromSecretOrEnv } from "./utils/general";
 import addTokenCounts from "./server/llms/add-token-counts";
 import pluginRedirectsJSON from "./server/plugin-redirects-json";
+import preserveHljsTerraformExports from "./server/preserve-hljs-terraform-exports";
 
 const latestVersion = getLatestVersion();
 
@@ -434,28 +435,7 @@ const config: Config = {
         },
       };
     },
-    // Makes highlightjs-terraform importable in the bundle. Its exports are
-    // lost without this, see the loader for details.
-    function hljsTerraform() {
-      return {
-        name: "hljs-terraform",
-        configureWebpack() {
-          return {
-            module: {
-              rules: [
-                {
-                  test: /highlightjs-terraform[\\/]terraform\.js$/,
-                  loader: path.resolve(
-                    __dirname,
-                    "server/strip-hljs-terraform-shim.cjs",
-                  ),
-                },
-              ],
-            },
-          };
-        },
-      };
-    },
+    preserveHljsTerraformExports,
     transcendConsentPlugin,
     extendedPostcssConfigPlugin,
     clayTrackingPlugin,
