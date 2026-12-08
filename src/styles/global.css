@@ -85,6 +85,8 @@ h6 {
     background-repeat: no-repeat;
     background-position: center;
     transform: none;
+    /* none in light mdoe; Infima inverts the icon in dark mode */
+    filter: var(--ifm-menu-link-sublist-icon-filter);
   }
   &[aria-expanded="true"] {
     background-color: transparent;
@@ -106,6 +108,8 @@ h6 {
     background-repeat: no-repeat;
     background-position: center;
     transform: none;
+    /* none in light mdoe; Infima inverts the icon in dark mode */
+    filter: var(--ifm-menu-link-sublist-icon-filter);
   }
 
   &[aria-expanded="true"] {
@@ -121,7 +125,7 @@ h6 {
   background-color: transparent;
   color: var(--color-foreground-slightly-muted);
   &[aria-current="page"] {
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
     font-weight: var(--fw-bold);
   }
 }
@@ -148,7 +152,7 @@ h6 {
 }
 
 .docItemTitle {
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   font-size: var(--fs-header-1);
   line-height: 1.375;
   margin-bottom: 0 !important;
@@ -220,7 +224,7 @@ svg g.architecture-edges {
   padding: var(--m-0-5) var(--m-1-5);
   border-radius: var(--r-md);
   background-color: var(--color-interactive-tonal-primary-0);
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   font-size: var(--fs-text-sm);
   font-weight: var(--fw-bold);
   margin-left: var(--m-2);
@@ -232,5 +236,26 @@ svg g.architecture-edges {
     path {
       fill: var(--color-dark-purple);
     }
+  }
+}
+
+[data-logo-part="teleport"] path {
+  fill: var(--brand-logo);
+}
+
+[data-logo-part="docs"] path {
+  fill: var(--foreground-default);
+}
+
+[data-theme="dark"] {
+  /* code blocks are already dark navy: add an outline to make them more visible */
+  .markdown pre {
+    box-shadow: 0 0 0 1px var(--color-tonal-neutral-1);
+  }
+
+  /* screenshots and diagrams are authored for a white page. Explicitly give them a light background */
+  .markdown img {
+    background-color: white;
+    border-radius: var(--r-default);
   }
 }

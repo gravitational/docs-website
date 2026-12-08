@@ -38,7 +38,7 @@
   width: 100%;
   padding: 9px var(--m-2);
   background-color: var(--color-tonal-primary-1);
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   border-radius: 12px 12px 0 0;
   display: flex;
   align-items: center;
@@ -112,6 +112,7 @@
 
     ul {
       padding-left: 1.3em;
+      list-style: none;
       li a {
         &:only-child {
           position: relative;
@@ -129,7 +130,6 @@
             background-repeat: no-repeat;
             background-size: contain;
             background-position: center;
-            background-color: #f6f4fc;
           }
         }
       }
@@ -165,7 +165,6 @@
           background-repeat: no-repeat;
           background-size: contain;
           background-position: center;
-          background-color: #f6f4fc;
         }
       }
     }
@@ -244,11 +243,11 @@
     &:not(.withoutHref) {
       &:hover {
         cursor: pointer;
-        background: var(--color-white);
+        background: var(--color-surface-raised);
         box-shadow: var(--lp-box-shadow-hover);
         border-color: transparent;
         .linkTitle {
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
         }
       }
     }

@@ -50,7 +50,7 @@
     font-weight: var(--fw-regular);
 
     &:hover {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
     }
   }
 }
@@ -84,13 +84,13 @@
 
 a.resourceItem {
   &:hover {
-    background: var(--color-white);
+    background: var(--color-surface-raised);
     cursor: pointer;
     box-shadow: var(--lp-box-shadow-hover);
     text-decoration: none;
     border-color: transparent;
     .resourceTitle {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
     }
   }
 }

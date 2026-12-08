@@ -25,12 +25,17 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  background-color: #fbfbfc;
+  background-color: var(--color-background-depth-2);
   background-image: url("./img/docs-header-background.svg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   pointer-events: none;
+
+  /* depth 2 is a raised surface in dark mode; keep the hero at page level */
+  :global(html[data-theme="dark"]) & {
+    background-color: var(--color-surface-page);
+  }
 }
 
 .content {
@@ -70,7 +75,7 @@
   display: flex;
   width: 100%;
   border-radius: var(--r-lg);
-  background: var(--color-white);
+  background-color: var(--color-surface);
   box-shadow: var(--lp-box-shadow);
   position: relative;
   overflow: visible;
@@ -92,7 +97,7 @@
   .searchContainer {
     flex: 1;
     overflow: visible;
-    background: var(--color-white);
+    background-color: var(--color-surface);
     border-radius: var(--r-lg);
     border: 1px solid var(--color-tonal-neutral-1);
   }
@@ -119,7 +124,7 @@
     display: inline-flex;
     align-items: center;
     padding: var(--m-0-5) var(--m-1-5);
-    background-color: #fbfbfc;
+    background-color: var(--color-background-depth-2);
     color: var(--color-foreground-slightly-muted);
     text-decoration: none;
     border-radius: var(--r-md);
@@ -129,7 +134,7 @@
     font-size: var(--fs-text-sm);
 
     &:hover {
-      background-color: white;
+      background-color: var(--color-surface-raised);
       border: 1px solid var(--color-dark-purple);
       text-decoration: none;
     }

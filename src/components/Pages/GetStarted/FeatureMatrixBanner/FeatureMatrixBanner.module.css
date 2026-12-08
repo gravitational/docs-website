@@ -34,7 +34,7 @@
   padding: var(--m-1-5) var(--m-4);
   border: 1px solid var(--color-dark-purple);
   border-radius: 4px;
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   text-decoration: none;
   cursor: pointer;
 }
@@ -52,15 +52,15 @@
     align-items: flex-start;
     gap: var(--m-2);
   }
-  
+
   .buttonWrapper {
     align-self: stretch;
   }
-  
+
   .title {
     font-size: var(--fs-text-lg);
   }
-  
+
   .button {
     padding: 10px var(--m-3);
     font-size: var(--fs-text-md);

@@ -119,7 +119,7 @@
 
         &.active {
           border-color: var(--color-dark-purple);
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
           svg path {
             fill: var(--color-dark-purple);
           }
@@ -142,7 +142,7 @@
         color: var(--color-black);
 
         &.active {
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
         }
       }
 
@@ -168,9 +168,9 @@
         &.active {
           &:hover {
             background-color: var(--color-interactive-primary-hover);
-            color: var(--color-white);
+            color: var(--color-on-filled);
             svg path {
-              fill: var(--color-white);
+              fill: var(--color-on-filled);
             }
           }
         }

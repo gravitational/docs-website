@@ -14,6 +14,7 @@ import { InlineSearch } from "../Pages/Homepage/DocsHeader/InlineSearch";
 import { useActiveDocContext } from "@docusaurus/plugin-content-docs/client";
 import { getVersionedUrl } from "@site/utils/general";
 import Button from "../Button";
+import NavbarColorModeToggle from "@theme/Navbar/ColorModeToggle";
 
 const Header = () => {
   const { toggle, shown } = useNavbarMobileSidebar();
@@ -80,6 +81,7 @@ const Header = () => {
           />
         </div>
         <div className={styles.rightSection}>
+          <NavbarColorModeToggle className={styles.colorModeToggle} />
           <Button
             as="link"
             className={styles.cta}

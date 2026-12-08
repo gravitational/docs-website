@@ -1,6 +1,6 @@
 .products {
   padding-bottom: 5.25rem; /* 84px */
-  background-color: var(--color-white);
+  background-color: var(--color-surface-page);
   max-width: var(--lp-section-max-width);
   margin: 0 auto;
 }
@@ -112,7 +112,7 @@
       transition: opacity 0.15s ease-in-out;
     }
     &:hover {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
       &::after {
         opacity: 1;
       }
@@ -151,7 +151,7 @@
   text-decoration: none;
 
   &:hover {
-    background: var(--color-white);
+    background: var(--color-surface-raised);
     box-shadow: var(--lp-box-shadow-hover);
   }
 }
@@ -175,7 +175,7 @@
 .featureItem:hover {
   text-decoration: none;
   .featureTitle {
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
   }
 }
 
@@ -247,7 +247,7 @@
 
   .highlightedProductLink {
     font-size: var(--fs-header-4);
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
     text-decoration: underline;
     width: max-content;
     font-weight: var(--fw-bold);

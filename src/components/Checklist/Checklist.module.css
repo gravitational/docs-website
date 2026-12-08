@@ -29,7 +29,7 @@
   scroll-margin-top: calc(var(--ifm-navbar-height) + var(--m-2));
   border: 1.5px solid var(--color-tonal-neutral-1);
   border-radius: var(--r-md);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   &.animate {
     transition:
@@ -84,7 +84,7 @@
   color: var(--color-black);
 
   &.isOpen {
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
   }
 
   @media (--md-scr) {
@@ -369,7 +369,7 @@
   padding: var(--m-0-5) var(--m-1);
   border-radius: var(--r-default);
   background-color: var(--color-foreground-tooltip);
-  color: var(--color-white);
+  color: var(--color-on-filled);
   font-size: var(--fs-text-sm);
   line-height: 150%;
   white-space: nowrap;

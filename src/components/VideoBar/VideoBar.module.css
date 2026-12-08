@@ -21,7 +21,7 @@
   padding: 6px var(--m-2);
   border-radius: var(--m-4);
   background-color: var(--color-tonal-primary-0);
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   text-transform: uppercase;
   line-height: 1.5;
   width: max-content;
@@ -44,7 +44,7 @@
 
 .icon {
   position: absolute;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   padding: var(--m-1);
   border-radius: var(--m-1);
   box-shadow:

@@ -61,7 +61,7 @@
   border-top: none;
   border-radius: 0 0 var(--r-md) var(--r-md);
   padding: var(--m-1);
-  background: var(--color-white);
+  background-color: var(--color-surface);
 }
 
 .dropdownContainerOpen .dropdownToggle {

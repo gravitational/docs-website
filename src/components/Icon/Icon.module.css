@@ -36,3 +36,12 @@
   display: inline;
   margin-left: 4px;
 }
+
+:global(html[data-theme="dark"]) .wrapper {
+  [fill="black"] {
+    fill: var(--foreground-default);
+  }
+  [stroke="black"] {
+    stroke: var(--foreground-default);
+  }
+}
