@@ -1,6 +1,6 @@
 .getStarted {
   padding-bottom: var(--lp-section-padding-lg);
-  background-color: var(--color-white);
+  background-color: var(--color-surface-page);
   margin-left: -1rem;
   margin-right: -1rem;
 }
@@ -56,14 +56,14 @@
 
     &:hover {
       cursor: pointer;
-      background: var(--color-white);
+      background: var(--color-surface-raised);
       box-shadow: var(--lp-box-shadow);
     }
   }
 
   .stepTitle {
     font-size: var(--fs-header-4);
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
   }
 
   .stepDescription {
@@ -110,10 +110,10 @@
 
     &:hover {
       cursor: pointer;
-      background: var(--color-white);
+      background: var(--color-surface-raised);
       box-shadow: var(--lp-box-shadow);
       .linkTitle {
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
       }
     }
 

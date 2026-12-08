@@ -49,7 +49,7 @@
 
 .feedbackWrapper {
   padding-top: 0.5rem;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-tonal-neutral-0);
   position: relative;
   z-index: 1;
   padding-left: 1rem;
@@ -94,6 +94,9 @@
         height: 11px;
         width: 6px;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='12' viewBox='0 0 7 12' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.529259 0.646447C0.724521 0.451184 1.0411 0.451184 1.23637 0.646447L6.23637 5.64645C6.43163 5.84171 6.43163 6.15829 6.23637 6.35355L1.23637 11.3536C1.0411 11.5488 0.724521 11.5488 0.529259 11.3536C0.333997 11.1583 0.333997 10.8417 0.529259 10.6464L5.17571 6L0.529259 1.35355C0.333997 1.15829 0.333997 0.841709 0.529259 0.646447Z' fill='black' fill-opacity='0.72'/%3E%3C/svg%3E");
+        :global(html[data-theme="dark"]) & {
+          filter: invert(1);
+        }
       }
 
       &:hover {

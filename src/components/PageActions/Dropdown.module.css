@@ -10,7 +10,7 @@
     position: absolute;
     top: 90%;
     left: 0;
-    background-color: var(--color-white);
+    background-color: var(--color-surface-menu);
     border-radius: var(--m-1);
     min-width: 160px;
     padding: var(--m-1-5);
@@ -33,7 +33,7 @@
       height: auto;
     }
     .navLink {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
     }
   }
   .dropdownButton {

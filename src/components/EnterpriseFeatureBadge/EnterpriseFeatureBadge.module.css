@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   background-color: var(--color-tonal-primary-1);
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   border-radius: var(--m-3);
   padding: var(--m-0-5) var(--m-2);
   font-size: var(--fs-text-md) !important;
@@ -49,7 +49,7 @@
     .modalTitle {
       font-size: var(--fs-text-xl);
       font-weight: var(--fw-bold);
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
     }
 
     &.modalVisible {

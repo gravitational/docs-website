@@ -34,4 +34,16 @@
   &:active {
     transform: translateY(0);
   }
+  /* a black shadow is invisible in dark mode: add a lighter surface and a subtle outline */
+  :global(html[data-theme="dark"]) & {
+    background-color: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-tonal-neutral-1);
+
+    &:hover {
+      background-color: var(--color-surface-raised);
+      box-shadow:
+        0 0 0 1px var(--color-tonal-neutral-2),
+        0 4px 12px rgba(0, 0, 0, 0, 0.5);
+    }
+  }
 }

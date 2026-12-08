@@ -1,6 +1,6 @@
 .versionHighlights {
   padding-bottom: 5.25rem /* 84px */;
-  background-color: var(--color-white);
+  background-color: var(--color-surface-page);
 }
 
 .title {
@@ -136,7 +136,7 @@
       cursor: pointer;
       text-decoration: none;
       .highlightLink {
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
         &::after {
           opacity: 1;
         }
@@ -146,12 +146,12 @@
     &.bordered {
       transition: all 0.2s ease-in-out;
       &:hover {
-        background: var(--color-white);
+        background: var(--color-surface-raised);
         cursor: pointer;
         box-shadow: var(--lp-box-shadow);
         text-decoration: none;
         .highlightTitle {
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
         }
       }
     }
@@ -166,7 +166,7 @@
       cursor: pointer;
       text-decoration: none;
       .highlightLink {
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
         &::after {
           opacity: 1;
         }
@@ -221,7 +221,7 @@
   .highlightTag {
     font-size: 11px;
     color: var(--color-foreground-slightly-muted);
-    background-color: #fbfbfc;
+    background-color: var(--color-background-depth-2);
     border-radius: 8px;
     padding: 8px 12px;
     width: max-content;
@@ -247,7 +247,7 @@
 
   .highlightLink {
     font-size: 18px;
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
     text-decoration: none;
     width: max-content;
     font-weight: var(--fw-bold);

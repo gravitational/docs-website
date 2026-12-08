@@ -24,7 +24,7 @@
   }
 
   .content {
-    background-color: var(--color-white);
+    background-color: var(--color-surface-menu);
     position: absolute;
     padding: var(--m-3);
     width: 100%;

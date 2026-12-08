@@ -1,6 +1,6 @@
 .integrations {
   padding: var(--m-5) var(--m-5);
-  background-color: #fbfbfc;
+  background-color: var(--color-background-depth-2);
   margin-left: -16px;
   margin-right: -16px;
 
@@ -120,7 +120,7 @@
   border-radius: var(--r-lg);
   transition: all 0.2s ease-in-out;
   border: 1px solid var(--color-tonal-neutral-0);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   text-decoration: none;
 
   &.defaultIcon {
@@ -183,13 +183,13 @@
 
   &:not(.integrationItemNoLink) {
     &:hover {
-      background: var(--color-white);
+      background: var(--color-surface-raised);
       box-shadow: var(--lp-box-shadow);
       border-color: rgba(0, 0, 0, 0.03);
       text-decoration: none;
 
       .integrationTitle {
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
       }
 
       .integrationDescription {
@@ -283,7 +283,7 @@
 .additionalLinks {
   margin-top: var(--m-2);
   padding: var(--m-2) var(--m-4);
-  background-color: #fbfbfc;
+  background-color: var(--color-background-depth-2);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -311,7 +311,7 @@
       & > a {
         display: flex;
         align-items: center;
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
         font-weight: 500;
 
         svg {

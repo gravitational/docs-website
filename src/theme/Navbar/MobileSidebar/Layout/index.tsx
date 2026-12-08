@@ -6,6 +6,7 @@ import { useNavbarMobileSidebar } from "@docusaurus/theme-common/internal";
 import { translate } from "@docusaurus/Translate";
 import IconClose from "@theme/Icon/Close";
 import Version from "@theme-original/NavbarItem/DocsVersionDropdownNavbarItem";
+import NavbarColorModeToggle from "@theme/Navbar/ColorModeToggle";
 
 export default function NavbarMobileSidebarLayout({
   primaryMenu,
@@ -19,6 +20,7 @@ export default function NavbarMobileSidebarLayout({
         <div className="navbar-sidebar__versions">
           Version: <Version dropdownItemsBefore={[]} dropdownItemsAfter={[]} />
         </div>
+        <NavbarColorModeToggle />
       </div>
       <div
         className={clsx("navbar-sidebar__items", {

@@ -59,10 +59,10 @@
         }
       }
       &:hover {
-        color: var(--color-white);
+        color: var(--color-on-filled);
         svg {
           path {
-            fill: var(--color-white);
+            fill: var(--color-on-filled);
           }
         }
       }

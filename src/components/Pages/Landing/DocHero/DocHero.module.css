@@ -95,10 +95,10 @@
   gap: var(--m-2);
   padding: var(--m-1-5) var(--m-4);
   border-radius: var(--m-0-5);
-  border: 2px solid var(--color-dark-purple);
+  border: 2px solid var(--color-primary-text);
   font-size: var(--fs-text-md);
-  color: var(--color-white);
-  background-color: var(--color-dark-purple);
+  color: var(--color-on-filled);
+  background-color: var(--color-primary-text);
   text-decoration: none;
   line-height: 1.5;
   width: max-content;
@@ -120,7 +120,7 @@
   }
 
   &.secondary {
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
     background-color: transparent;
 
     &.arrow {
@@ -133,7 +133,7 @@
   &:hover {
     background-color: var(--color-interactive-primary-hover);
     border-color: var(--color-interactive-primary-hover);
-    color: var(--color-white);
+    color: var(--color-on-filled);
     text-decoration: none;
     &.arrow {
       &::after {
@@ -185,10 +185,10 @@
 
     &:hover {
       cursor: pointer;
-      background: var(--color-white);
+      background: var(--color-surface-raised);
       box-shadow: var(--lp-box-shadow-hover);
       .linkTitle {
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
       }
     }
 

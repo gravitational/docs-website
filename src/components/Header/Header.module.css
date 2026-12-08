@@ -14,7 +14,7 @@
     var(--Interactive-Tonal-Neutral-0, var(--color-tonal-neutral-0));
   right: 0;
   left: 0;
-  background-color: white;
+  background-color: var(--color-surface-page);
   position: sticky;
   z-index: 2000;
   @media (--nav) {
@@ -50,7 +50,7 @@
   align-items: center;
   text-decoration: none;
   padding: 13px 0 13px var(--m-2);
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
   font-size: var(--fs-text-xl);
   font-weight: 700;
   line-height: var(--m-10);
@@ -269,12 +269,17 @@
   border-width: 2px !important;
 
   &:hover {
-    background-color: #4126a1 !important; /* TODO: replace with var(--color-interactive-primary-hover) after changes are merged */
-    border-color: #4126a1 !important;
-    color: var(--color-white) !important;
+    background-color: var(--color-interactive-primary-hover) !important;
+    border-color: var(--color-interactive-primary-hover) !important;
+    color: var(--color-on-filled) !important;
   }
 
   @media (--nav) {
     padding: var(--m-1-5) var(--m-4) !important;
   }
+}
+
+.colorModeToggle {
+  color: var(--color-foreground-slightly-muted);
+  flex-shrink: 0;
 }

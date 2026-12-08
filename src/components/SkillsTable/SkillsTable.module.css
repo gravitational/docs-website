@@ -13,7 +13,7 @@
 
 .skillsTable {
   tbody tr {
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
   }
   td,
   th {
@@ -132,7 +132,7 @@
   &:hover {
     svg {
       path {
-        fill: var(--color-white);
+        fill: var(--color-on-filled);
       }
     }
   }
