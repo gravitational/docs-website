@@ -147,6 +147,12 @@
       position: absolute;
       top: 0;
       right: 0;
+      /* make each icon use currentColor so the icon follows `color` (and so the theme) */
+      color: var(--color-primary-text);
+
+      [fill]:not([fill="none"]) {
+      fill: currentColor;
+      }
     }
   }
 }
