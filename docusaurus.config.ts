@@ -100,6 +100,7 @@ const config: Config = {
       logo: {
         alt: "Teleport Docs",
         src: "logo.svg",
+        srcDark: "logo-dark.svg",
         href: "/",
         width: 249,
         height: 38,
@@ -197,7 +198,7 @@ const config: Config = {
     colorMode: {
       defaultMode: "light",
       disableSwitch: false,
-      respectPrefersColorScheme: false,
+      respectPrefersColorScheme: true,
     },
     metadata: [
       { name: "author", content: "Teleport" },

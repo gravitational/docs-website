@@ -1,7 +1,9 @@
+@import "./color-tokens.css";
+
 :root {
   /* colors */
   --color-page-bg: #f6f8f9;
-  --color-dark-purple: #512fc9;
+  --color-dark-purple: var(--interactive-primary-default);
   --color-light-purple: #651fff;
   --color-white: #fff;
   --color-lightest-gray: #f0f2f4;
@@ -13,14 +15,14 @@
   --color-red: #f50057;
   --color-dark-gray: #455a64;
   --color-darkest: #37474f;
-  --color-black: #000;
-  --color-foreground-slightly-muted: rgba(0, 0, 0, 0.72);
-  --color-foreground-muted: rgba(0, 0, 0, 0.54);
-  --color-foreground-disabled: rgba(0, 0, 0, 0.36);
-  --color-foreground-tooltip: rgba(0, 0, 0, 0.8);
-  --color-tonal-neutral-0: rgba(0, 0, 0, 0.06);
-  --color-tonal-neutral-1: rgba(0, 0, 0, 0.13);
-  --color-tonal-neutral-2: rgba(0, 0, 0, 0.18);
+  --color-black: var(--foreground-default);
+  --color-foreground-slightly-muted: var(--foreground-slightly-muted);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-disabled: var(--foreground-disabled);
+  --color-foreground-tooltip: var(--foreground-tooltip-background);
+  --color-tonal-neutral-0: var(--interactive-tonal-neutral-0);
+  --color-tonal-neutral-1: var(--interactive-tonal-neutral-1);
+  --color-tonal-neutral-2: var(--interactive-tonal-neutral-2);
   --color-foreground-slightly-muted-white: rgba(255, 255, 255, 0.72);
   --color-foreground-muted-white: rgba(255, 255, 255, 0.54);
   --color-foreground-disabled-white: rgba(255, 255, 255, 0.36);
@@ -28,29 +30,29 @@
   --color-tonal-neutral-0-white: rgba(255, 255, 255, 0.06);
   --color-tonal-neutral-1-white: rgba(255, 255, 255, 0.13);
   --color-tonal-neutral-2-white: rgba(255, 255, 255, 0.18);
-  --color-tonal-primary-0: rgba(81, 47, 201, 0.1);
-  --color-tonal-primary-1: rgba(81, 47, 201, 0.18);
-  --color-tonal-primary-2: rgba(81, 47, 201, 0.25);
+  --color-tonal-primary-0: var(--interactive-tonal-primary-0);
+  --color-tonal-primary-1: var(--interactive-tonal-primary-1);
+  --color-tonal-primary-2: var(--interactive-tonal-primary-2);
   --color-interactive-tonal-neutral-dark-0: rgba(255, 255, 255, 0.07);
-  --color-interactive-tonal-primary-0: rgba(81, 47, 201, 0.1);
-  --color-interactive-alert-default: #ffab00;
-  --color-interactive-tonal-alert-0: #ffab001a;
-  --color-interactive-tonal-alert-1: #ffab002e;
-  --color-interactive-tonal-alert-2: #ffab0040;
-  --color-interactive-tonal-success-0: #007d6b1a;
+  --color-interactive-tonal-primary-0: var(--interactive-tonal-primary-0);
+  --color-interactive-alert-default: var(--interactive-alert-default);
+  --color-interactive-tonal-alert-0: var(--interactive-tonal-alert-0);
+  --color-interactive-tonal-alert-1: var(--interactive-tonal-alert-1);
+  --color-interactive-tonal-alert-2: var(--interactive-tonal-alert-2);
+  --color-interactive-tonal-success-0: var(--interactive-tonal-success-0);
 
   --color-interactive-primary: #9f85ff;
-  --color-interactive-primary-hover: #4126a1;
-  --color-background-depth-2: #fbfbfc;
-  --color-background-depth-3: #f1f2f4;
-  --color-background-depth-4: #e6e9ea;
+  --color-interactive-primary-hover: var(--interactive-primary-hover);
+  --color-background-depth-2: var(--background-depth-2);
+  --color-background-depth-3: var(--background-depth-3);
+  --color-background-depth-4: var(--background-depth-4);
   --color-data-purple-tertiary: #b9a6ff;
-  --color-data-purple-secondary: #6f4ced;
+  --color-data-purple-secondary: var(--data-purple-secondary);
   --color-data-caribbean-tertiary: #2effd5;
-  --color-interactive-success-default: #007d6b;
-  --color-interactive-success-hover: #006456;
-  --color-interactive-danger-default: #cc372d;
-  --color-interactive-danger-hover: #a32c24;
+  --color-interactive-success-default: var(--interactive-success-default);
+  --color-interactive-success-hover: var(--interactive-success-hover);
+  --color-interactive-danger-default: var(--interactive-danger-default);
+  --color-interactive-danger-hover: var(--interactive-danger-hover);
 
   --color-warning: #ffb400;
   --color-danger: #f80061;
@@ -58,6 +60,18 @@
   --color-code: #0e1435;
   --color-tip: #00c7ae;
   --color-note: #009cf1;
+
+  /* 
+   *Semantic aliases over the design tokens in color-tokens.css. Use these 
+   * when a value must change between light and dark themes. Light values equal 
+   * the literal colors they replaced.
+   */
+  --color-surface: var(--background-surface-on-bg); /* cards, inputs, tags */
+  --color-surface-page: var(--color-white); /* header, page-level sections */
+  --color-surface-menu: var(--background-modal-or-menu-bg); /* modals, menus */
+  --color-surface-raised: var(--background-depth-1); /* hovered cards */
+  --color-primary-text: var(--interactive-primary-default);
+  --color-on-filled: var(--foreground-filled-button-content);
 
   /* fonts */
   --font-ubunt: "Ubuntu Mono";
@@ -186,4 +200,38 @@
    * is 37px high */
     --ifm-navbar-height: 109px;
   }
+}
+
+/*
+ * Dark theme overrides. Tokens from color-tokens.css flip on their own; this block only covers 
+ * legacy variables with no design tokens including Infima styles from Docusaurus base. The docs
+ * page itself is white in light mode, which is the "surface" level in the design system, so it 
+ * is mapped by role to the dark page color rather by token ID.
+ * 
+ * For component-specific overrides, use the following selector:
+ * .component { :global(html[data-theme="dark"]) & { ... } }
+ */
+html[data-theme="dark"] {
+  /* 
+   * use a darker shade (between depth-3 and depth-4) for the page background 
+   * to prevent blending with elements using depth-3 as their background
+   */
+  --color-surface-page: #060a1f;
+  --color-text: var(--foreground-default);
+  --color-dark-gray: var(--foreground-slightly-muted);
+  --color-lightest-gray: var(--background-depth-2);
+  --color-lighter-gray: var(--background-depth-1);
+  --color-light-purple: var(--interactive-primary-hover);
+
+  /* Infima */
+  --ifm-background-color: var(--color-surface-page);
+  --ifm-background-surface-color: var(--background-surface-on-bg);
+  --ifm-color-primary: var(--interactive-primary-default);
+  --ifm-color-primary-light: var(--interactive-primary-hover);
+  --ifm-color-primary-dark: var(--interactive-primary-hover);
+  --ifm-color-primary-darker: var(--interactive-primary-pressed);
+  --ifm-font-color-base: var(--foreground-default);
+  --ifm-heading-color: var(--foreground-default);
+  --ifm-toc-border-color: var(--interactive-tonal-neutral-1);
+  --ifm-color-emphasis-300: var(--interactive-tonal-neutral-2);
 }

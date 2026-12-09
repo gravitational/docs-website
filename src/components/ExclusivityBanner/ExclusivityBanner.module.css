@@ -19,7 +19,7 @@
     top: var(--ifm-navbar-height);
     left: 0;
     width: 100%;
-    background-color: var(--color-white);
+    background-color: var(--color-surface-page);
 
     @media (--nav) {
       left: var(--doc-sidebar-width);
@@ -32,7 +32,7 @@
       display: flex;
       align-items: center;
       padding: var(--m-1) var(--m-2);
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
       font-size: var(--fs-text-md);
       justify-content: space-between;
 
@@ -67,7 +67,7 @@
       border-radius: 4px;
       background-color: transparent;
       border-color: transparent;
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
 
       &:hover {
         background-color: var(--color-tonal-primary-0);

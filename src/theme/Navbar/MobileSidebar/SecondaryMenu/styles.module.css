@@ -23,6 +23,8 @@
     width: 20px;
     height: 20px;
     background-image: var(--ifm-menu-link-sublist-icon);
+    /* none in light mode; Infima inverts the icon in dark mode */
+    filter: var(--ifm-menu-link-sublist-icon-filter);
     background-repeat: no-repeat;
     background-position: center;
     transform: none;

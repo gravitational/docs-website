@@ -33,9 +33,9 @@
   }
 
   &.variant-primary {
-    background-color: var(--color-dark-purple);
-    border-color: var(--color-dark-purple);
-    color: var(--color-white);
+    background-color: var(--color-primary-text);
+    border-color: var(--color-primary-text);
+    color: var(--color-on-filled);
   }
 
   &.variant-primary,
@@ -44,7 +44,7 @@
     &:hover {
       background-color: var(--color-interactive-primary-hover);
       border-color: var(--color-interactive-primary-hover);
-      color: var(--color-white);
+      color: var(--color-on-filled);
       box-shadow:
         0 3px 5px -1px rgba(0, 0, 0, 0.2),
         0 5px 8px 0 rgba(0, 0, 0, 0.14),
@@ -53,9 +53,9 @@
   }
 
   &.variant-secondary {
-    background-color: var(--color-white);
-    border-color: var(--color-dark-purple);
-    color: var(--color-dark-purple);
+    background-color: var(--color-surface);
+    border-color: var(--color-primary-text);
+    color: var(--color-primary-text);
   }
 
   &.variant-neutral {
@@ -84,28 +84,28 @@
   &.variant-outline-rounded {
     border-radius: var(--r-circle);
     border: 1px solid #c4a9ff;
-    background-color: var(--color-white);
-    color: var(--color-dark-purple);
+    background-color: var(--color-surface);
+    color: var(--color-primary-text);
     &:hover,
     &:active,
     &:focus {
-      background-color: var(--color-dark-purple);
-      color: var(--color-white);
-      border-color: var(--color-dark-purple);
+      background-color: var(--color-primary-text);
+      color: var(--color-on-filled);
+      border-color: var(--color-primary-text);
     }
   }
 
   &.variant-primary-rounded {
     border-radius: var(--r-circle);
     border: none;
-    background-color: var(--color-dark-purple);
-    color: var(--color-white);
+    background-color: var(--color-primary-text);
+    color: var(--color-on-filled);
     padding: 14px 28px;
     &:hover,
     &:active,
     &:focus {
-      background-color: rgb(101, 31, 255);
-      color: var(--color-white);
+      background-color: var(--color-primary-text);
+      color: var(--color-on-filled);
     }
   }
 
@@ -121,7 +121,7 @@
         0 3px 5px -1px rgba(0, 0, 0, 0.2),
         0 5px 8px 0 rgba(0, 0, 0, 0.14),
         0 1px 14px 0 rgba(0, 0, 0, 0.12);
-      color: var(--color-white);
+      color: var(--color-on-filled);
     }
   }
 
@@ -137,7 +137,7 @@
         0 3px 5px -1px rgba(0, 0, 0, 0.2),
         0 5px 8px 0 rgba(0, 0, 0, 0.14),
         0 1px 14px 0 rgba(0, 0, 0, 0.12);
-      color: var(--color-white);
+      color: var(--color-on-filled);
     }
   }
 
@@ -150,14 +150,14 @@
     &:hover {
       background-color: var(--color-interactive-primary-hover);
       border-color: var(--color-interactive-primary-hover);
-      color: var(--color-white) !important;
+      color: var(--color-on-filled) !important;
       box-shadow:
         0 3px 5px -1px rgba(0, 0, 0, 0.2),
         0 5px 8px 0 rgba(0, 0, 0, 0.14),
         0 1px 14px 0 rgba(0, 0, 0, 0.12);
 
       svg path {
-        fill: var(--color-white) !important;
+        fill: var(--color-on-filled) !important;
       }
     }
   }
