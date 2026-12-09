@@ -26,7 +26,6 @@ interface HighlightedProduct {
   image: any;
   tag?: {
     label: string;
-    colorHex: string;
     icon?: IconName;
   };
 }
@@ -71,18 +70,7 @@ const Products: React.FC<ProductsProps> = ({
           <div className={styles.highlightedProduct}>
             <div>
               {highlightedProduct.tag && (
-                <div
-                  className={styles.highlightedProductTag}
-                  style={
-                    {
-                      backgroundColor: `${highlightedProduct.tag.colorHex}1a`,
-                      borderColor: `${highlightedProduct.tag.colorHex}40`,
-                      color: highlightedProduct.tag.colorHex,
-                      "--highlighted-tag-color":
-                        highlightedProduct.tag.colorHex || "#512fc9",
-                    } as React.CSSProperties
-                  }
-                >
+                <div className={styles.highlightedProductTag}>
                   {highlightedProduct.tag.icon && (
                     <Icon
                       name={highlightedProduct.tag.icon}

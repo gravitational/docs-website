@@ -26,15 +26,21 @@
   height: 100%;
   z-index: -1;
   background-color: var(--color-background-depth-2);
-  background-image: url("./img/docs-header-background.svg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   pointer-events: none;
+  --docs-header-lines: var(--interactive-primary-default);
 
   /* depth 2 is a raised surface in dark mode; keep the hero at page level */
   :global(html[data-theme="dark"]) & {
     background-color: var(--color-surface-page);
+  }
+
+  /* Use the background shape as a mask to allow the color changing for the lines between color themes */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--docs-header-lines);
+    mask: url("./img/docs-header-background.svg") center / cover no-repeat;
   }
 }
 
