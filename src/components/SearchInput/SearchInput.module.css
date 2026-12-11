@@ -24,7 +24,7 @@
   color: var(--color-foreground-disabled);
   line-height: 1.625;
   outline: none;
-  transition: border-color 0.15 ease;
+  transition: border-color 0.15s ease;
 
   @media (--md-scr) {
     font-size: var(--fs-text-lg);
