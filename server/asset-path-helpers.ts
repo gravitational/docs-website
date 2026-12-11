@@ -103,6 +103,11 @@ export const updateAssetPath = (href: string, { vfile }: { vfile: VFile }) => {
   return href;
 };
 
+// The include loader joins paths to the version root, even with a leading
+// slash. Strip those slashes before using path.resolve to keep that same root.
+const getIncludeDir = (includePath: string) =>
+  dirname(includePath.replace(/^\/+/, ""));
+
 /**
  * correct relative paths resolving in partial docs
  * i.e. start realtive paths from the partial file directory, not from place where it is being inserted
@@ -147,23 +152,26 @@ export const updatePathsInIncludes = ({
       return href;
     }
 
+    const absTargetPath = resolve(
+      versionRootDir,
+      getIncludeDir(includePath),
+      href,
+    );
+
     if (node.type === "link") {
       const absMdxPath = dirname(vfile.path);
 
-      const absTargetPath = resolve(
-        versionRootDir,
-        dirname(includePath),
-        href,
-      ).replace(getPagesDir(vfile), getCurrentDir(vfile));
+      const pageTargetPath = absTargetPath.replace(
+        getPagesDir(vfile),
+        getCurrentDir(vfile),
+      );
 
       (node as Link | Image | Definition).url = relative(
         absMdxPath,
-        absTargetPath,
+        pageTargetPath,
       );
     } else {
       const absMdxPath = resolve(getOriginalPath(vfile));
-
-      const absTargetPath = resolve(versionRootDir, dirname(includePath), href);
 
       (node as Link | Image | Definition).url = relative(
         dirname(absMdxPath),
@@ -224,12 +232,16 @@ export const updatePathsInIncludesTests = ({
     ) {
       return href;
     }
+    const absTargetPath = resolve(
+      versionRootDir,
+      getIncludeDir(includePath),
+      href,
+    );
+
     if (node.type === "link") {
       // We find the relative link from the directory containing the partial to
       // the path of the link target.
       const absMdxPath = dirname(vfile.path);
-
-      const absTargetPath = resolve(versionRootDir, dirname(includePath), href);
 
       (node as Link | Image | Definition).url = relative(
         absMdxPath,
@@ -237,8 +249,6 @@ export const updatePathsInIncludesTests = ({
       );
     } else {
       const absMdxPath = resolve(vfile.path);
-
-      const absTargetPath = resolve(versionRootDir, dirname(includePath), href);
 
       (node as Link | Image | Definition).url = relative(
         dirname(absMdxPath),
