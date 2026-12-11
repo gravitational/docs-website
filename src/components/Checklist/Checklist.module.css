@@ -1,4 +1,5 @@
 .checklist {
+  --play-button-size: 32px;
   margin-bottom: var(--m-3);
 }
 
@@ -262,7 +263,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--m-2);
+  --item-gap: var(--m-2);
+  gap: var(--item-gap);
   margin-top: 0 !important;
   min-height: var(--m-4);
   font-size: var(--fs-text-md);
@@ -276,11 +278,12 @@
   }
 
   @media (--md-scr) {
-    gap: var(--m-3);
+    gap: var(--item-gap);
     font-size: var(--fs-text-lg);
   }
 
   @container checklist-body (width > 800px) {
+    justify-content: flex-start;
     margin-top: var(--m-0-5) !important;
     &:first-child {
       margin-top: var(--m-2) !important;
@@ -297,6 +300,15 @@
 
   @media (--md-scr) {
     gap: var(--m-2);
+  }
+
+  @container checklist-body (width > 800px) {
+    /* Keep the play button at the video's left edge, unless the text below 
+       the video is long enough to span past the left edge. Assumes the video 
+       has a 50% width and a padding and float margin of var(--m-2) */
+    min-width: calc(
+      50cqw - 2 * var(--m-2) - var(--play-button-size) - var(--item-gap)
+    );
   }
 }
 
@@ -331,6 +343,8 @@
 .playButton {
   position: relative;
   display: flex;
+  width: var(--play-button-size);
+  height: var(--play-button-size);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
