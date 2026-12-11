@@ -57,6 +57,12 @@ faq:
   label: "Frequently Asked Questions"
   description: "You can find FAQ pages for Teleport as a whole, plus individual Teleport editions and features."
 
+# Guide requirements
+
+webui:
+  label: "Web UI or GUI required"
+  description: "These guides include at least one step that you can only complete in a web UI or desktop application, with no command-line alternative."
+
 # Cloud providers
 
 aws:
