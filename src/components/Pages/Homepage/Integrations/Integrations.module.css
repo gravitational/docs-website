@@ -207,6 +207,10 @@
   min-height: 96px;
   max-height: 96px;
 
+  /* --icon-bg is the content´s iconColor, usually a 10% brand tint. */
+  &.bgColor {
+    background-color: var(--icon-bg);
+  }
   &.defaultIcon {
     width: 48px;
     height: 48px;

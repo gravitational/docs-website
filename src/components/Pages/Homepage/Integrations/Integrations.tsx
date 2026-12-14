@@ -3,7 +3,6 @@ import styles from "./Integrations.module.css";
 import cn from "classnames";
 import ArrowRightSvg from "@site/src/components/Icon/teleport-svg/arrow-circle-right.svg";
 import Link from "@docusaurus/Link";
-import Icon from "@site/src/components/Icon";
 import SearchInput from "@site/src/components/SearchInput";
 import FilterDropdown from "./FilterDropdown";
 import {
@@ -12,6 +11,7 @@ import {
   filterIntegrations,
   type IntegrationFilter,
 } from "./filterIntegrations";
+import { resolveIconBackground } from "@site/src/utils/iconBackground";
 
 interface Integration {
   title: string;
@@ -60,6 +60,7 @@ const IntegrationCard: React.FC<IntegrationCardProps> = ({
   layout = "column",
 }) => {
   const Icon = iconComponent;
+  const iconBg = resolveIconBackground(iconColor);
   const isRowLayout = (layout as string).includes("row");
   const cardContent = (
     <>
@@ -70,7 +71,11 @@ const IntegrationCard: React.FC<IntegrationCardProps> = ({
           [styles.iconRowCondensed]: layout === "row-condensed",
           [styles.bgColor]: iconColor,
         })}
-        style={{ backgroundColor: iconColor }}
+        style={
+          iconBg
+            ? ({ "--icon-bg": iconBg.color } as React.CSSProperties)
+            : undefined
+        }
       >
         <Icon className={styles.iconSvg} />
       </div>

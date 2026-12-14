@@ -2,6 +2,7 @@ import React from "react";
 import styles from "./Products.module.css";
 import Link from "@docusaurus/Link";
 import Icon, { IconName } from "@site/src/components/Icon";
+import { resolveIconBackground } from "@site/src/utils/iconBackground";
 
 interface ProductFeature {
   title: string;
@@ -114,7 +115,10 @@ const Products: React.FC<ProductsProps> = ({
             <div className={styles.categoryHeaderFlex}>
               <div
                 className={styles.categoryIcon}
-                style={{ backgroundColor: category.iconColor }}
+                style={{
+                  backgroundColor: resolveIconBackground(category.iconColor)
+                    ?.color,
+                }}
               >
                 <category.iconComponent className={styles.iconSvg} />
               </div>
