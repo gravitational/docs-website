@@ -37,4 +37,8 @@
     padding: var(--m-1);
     border-radius: var(--m-1-5);
   }
+
+  svg [fill]:not([fill="none"]) {
+    fill: var(--color-primary-text);
+  }
 }

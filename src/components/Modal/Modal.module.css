@@ -21,6 +21,11 @@
     width: 100%;
     height: 100%;
     background-color: var(--color-foreground-disabled);
+
+    /* prevent modal background from turning to light shade in dark mode */
+    :global(html[data-theme="dark"]) & {
+      background-color: rgba(0, 0, 0, 0.36);
+    }
   }
 
   .content {
