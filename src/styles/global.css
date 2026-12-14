@@ -259,3 +259,44 @@ svg g.architecture-edges {
     border-radius: var(--r-default);
   }
 }
+
+/* 
+ * Dark mode colors for inline SVG icons. Each rule is warpped in :where() blocks, so components that 
+ * color an icon themselves still win. They skip <mask> contents and anything inside [data-light-surface],
+ * a surface that stays light in dark mode.
+ */
+:where(
+  [data-theme="dark"] svg[data-icon-mono] [fill],
+  [data-theme="dark"] [data-icon-part="ink"][fill]
+):where(:not([fill="none"], mask *, [data-light-surface] *)) {
+  fill: var(--foreground-default);
+}
+:where(
+  [data-theme="dark"] svg[data-icon-mono] [stroke],
+  [data-theme="dark"] [data-icon-part="ink"][stroke]
+):where(:not([stroke="none"], mask *, [data-light-surface] *)) {
+  stroke: var(--foreground-default);
+}
+:where(
+  [data-theme="dark"] svg[data-icon-mono] stop,
+  [data-theme="dark"] stop[data-icon-part="ink"]
+):where(:not([data-light-surface] *)) {
+  stop-color: var(--foreground-default);
+}
+
+/* Special case for the Teleport brand purple */
+:where([data-theme="dark"] svg [fill="#512fc9" i]):where(
+  :not(mask *, [data-light-surface] *)
+) {
+  fill: var(--interactive-primary-default);
+}
+:where([data-theme="dark"] svg [stroke="#512fc9" i]):where(
+  :not(mask *, [data-light-surface] *)
+) {
+  stroke: var(--interactive-primary-default);
+}
+:where([data-theme="dark"] svg [stop-color="#512fc9" i]):where(
+  :not(mask *, [data-light-surface] *)
+) {
+  stop-color: var(--interactive-primary-default);
+}
