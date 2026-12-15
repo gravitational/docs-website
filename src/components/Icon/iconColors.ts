@@ -1,14 +1,14 @@
 /*
- * Classifies an SVG icon by the colors it paints, to decide how it can be 
+ * Classifies an SVG icon by the colors it paints, to decide how it can be
  * themed for dark mode:
- * 
- * - "monochrome-dark": every painted color is a dark neutral (black or dark 
- *   gray). Safe to recolor to the themed text color by marking the <svg> root 
+ *
+ * - "monochrome-dark": every painted color is a dark neutral (black or dark
+ *   gray). Safe to recolor to the themed text color by marking the <svg> root
  *   with `data-icon-mono="true"` (see the dark mode rule in src/styles/global.css).
- * - "mixed-dark": dark neutrals plus other colors, e.g. a logo with a black 
- *   wordmark. Recoloring the whole icon would break it, so either mark the dark 
- *   elements with `data-icon-part="ink"` (they receive the text color in dark mode) 
- *   or keep the icon as drawn (list it in icon-dark-mode.json).
+ * - "mixed-dark": dark neutrals plus other colors, e.g. a logo with a black
+ *   wordmark. Recoloring the whole icon would break it, so either give the dark
+ *   parts their own dark color with `style="fill: light-dark(<light>, <dark>)",
+ *   or keep the icon as drawn (add to the keepAsDrawn list in icon-dark-mode.json).
  * - "colored": no dark neutrals, works on dark surfaces without recoloring.
  */
 
@@ -17,7 +17,6 @@ export type IconColorClass = "monochrome-dark" | "mixed-dark" | "colored";
 type RGB = [number, number, number];
 
 export const MONO_ICON_ATTRIBUTE = "data-icon-mono";
-export const INK_PART_ATTRIBUTE = "data-icon-part";
 
 const NAMED_COLORS: Record<string, RGB> = {
   black: [0, 0, 0],
@@ -68,7 +67,7 @@ export function isDarkNeutral(color: RGB): boolean {
   );
 }
 
-// All fixed colors painted by fill, stroke or gradient stops. Colors 
+// All fixed colors painted by fill, stroke or gradient stops. Colors
 // inside <clipPath> and <mask> are skipped since they are not visible.
 export function paintedColors(svg: string): RGB[] {
   const visible = svg.replace(/<(clipPath|mask)\b[\s\S]*?<\/\1>/g, "");
@@ -90,6 +89,6 @@ export function hasMonoMarker(svg: string): boolean {
   return !!root && root[0].includes(`${MONO_ICON_ATTRIBUTE}=`);
 }
 
-export function hasInkParts(svg: string): boolean {
-  return svg.includes(`${INK_PART_ATTRIBUTE}="ink"`);
+export function hasLightDarkColors(svg: string): boolean {
+  return /light-dark\(/.test(svg);
 }

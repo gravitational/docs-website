@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "fs";
 import { join, resolve } from "path";
 import {
   classifyIcon,
-  hasInkParts,
+  hasLightDarkColors,
   hasMonoMarker,
   isDarkNeutral,
   MONO_ICON_ATTRIBUTE,
@@ -77,6 +77,17 @@ describe("hasMonoMarker", () => {
   });
 });
 
+describe("hasLightDarkColors", () => {
+  test("detects light-dark() styles", () => {
+    expect(
+      hasLightDarkColors(
+        svg('<path style="fill: light-dark(#4E4E4E, #FFFFFF)"/>'),
+      ),
+    ).toBe(true);
+    expect(hasLightDarkColors(svg('<path fill="#4E4E4E"/>'))).toBe(false);
+  });
+});
+
 const ICON_DIR = "src/components/Icon";
 
 const { keepAsDrawn } = JSON.parse(
@@ -102,15 +113,19 @@ describe("icon files", () => {
     expect(wrong).toEqual([]);
   });
 
+  // A mixed icon either sets its dark colors in the file with light-dark() or
+  // is listed in the keepAsDrawn array of icon-dark-mode.json, so new logos
+  // get a decision.
   test("decide how each mized icon's dark parts look in dark mode", () => {
     const undecided = files.filter((file) => {
       const content = read(file);
       return (
         classifyIcon(content) === "mixed-dark" &&
-        hasInkParts(content) === keepAsDrawn.includes(file)
+        hasLightDarkColors(content) === keepAsDrawn.includes(file)
       );
     });
-
+    // On failure, for each listed file: add style="fill: light-dark(<light>, <dark>)"
+    // to its dark elements, or add it to the keepAsDrawn array in icon-dark-mode.json.
     expect(undecided).toEqual([]);
   });
 

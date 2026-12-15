@@ -264,23 +264,25 @@ svg g.architecture-edges {
  * Dark mode colors for inline SVG icons. Each rule is warpped in :where() blocks, so components that 
  * color an icon themselves still win. They skip <mask> contents and anything inside [data-light-surface],
  * a surface that stays light in dark mode.
+ * Brand logos carry their dark colors in each file per element with the light-dark(<light>, <dark>) 
+ * CSS function.
  */
-:where(
-  [data-theme="dark"] svg[data-icon-mono] [fill],
-  [data-theme="dark"] [data-icon-part="ink"][fill]
-):where(:not([fill="none"], mask *, [data-light-surface] *)) {
+:where([data-light-surface]) {
+  color-scheme: light;
+}
+:where([data-theme="dark"] svg[data-icon-mono] [fill]):where(
+  :not([fill="none"], mask *, [data-light-surface] *)
+) {
   fill: var(--foreground-default);
 }
-:where(
-  [data-theme="dark"] svg[data-icon-mono] [stroke],
-  [data-theme="dark"] [data-icon-part="ink"][stroke]
-):where(:not([stroke="none"], mask *, [data-light-surface] *)) {
+:where([data-theme="dark"] svg[data-icon-mono] [fill]):where(
+  :not([fill="none"], mask *, [data-light-surface] *)
+) {
   stroke: var(--foreground-default);
 }
-:where(
-  [data-theme="dark"] svg[data-icon-mono] stop,
-  [data-theme="dark"] stop[data-icon-part="ink"]
-):where(:not([data-light-surface] *)) {
+:where([data-theme="dark"] svg[data-icon-mono] stop):where(
+  :not([data-light-surface] *)
+) {
   stop-color: var(--foreground-default);
 }
 
