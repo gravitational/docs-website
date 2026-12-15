@@ -13,7 +13,7 @@
 
 .mainWrapper {
   border-radius: 12px;
-  background-color: #512fc90d;
+  background-color: var(--color-interactive-tonal-primary-0);
 }
 
 .main {
