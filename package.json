@@ -121,6 +121,7 @@
     "remark-rehype": "^11.1.2",
     "remark-validate-links": "^11.0.2",
     "storybook": "^10.6.9",
+    "style-loader": "^4.0.0",
     "to-vfile": "^8.0.0",
     "ts-jest": "^29.4.15",
     "ts-loader": "^9.6.2",
