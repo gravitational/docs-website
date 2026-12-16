@@ -152,7 +152,7 @@ describe("verdict", () => {
         debian_status: { status: "resolved" },
       },
       label: "Fix Available",
-      note: "Patched upstream — awaiting the next Teleport image rebuild",
+      note: "Patched upstream — awaiting a Teleport release that ships it",
     },
     {
       description: "govulncheck confirmed with no image data",
