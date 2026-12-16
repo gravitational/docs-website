@@ -295,7 +295,7 @@ export function verdict(data: ScanData, r: CveReport): Verdict {
       return {
         tone: "warn",
         label: "Fix Available",
-        note: "Patched upstream — awaiting the next Teleport image rebuild",
+        note: "Patched upstream — awaiting a Teleport release that ships it",
       };
     }
     return {
