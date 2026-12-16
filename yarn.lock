@@ -11563,10 +11563,10 @@ js-yaml@^4.0.0, js-yaml@^4.1.0:
   dependencies:
     argparse "^2.0.1"
 
-js-yaml@^5.5.1:
-  version "5.5.1"
-  resolved "https://registry.yarnpkg.com/js-yaml/-/js-yaml-5.5.1.tgz#41c7c07077b500d5ed5cfd6da6f0a61d47f60666"
-  integrity sha512-yGfcrUmqLe9gF2XWYmoS05HHltnn8w+OW/F7EYBUXXTnqTRjOcliEcSQ/K4joI5ioKhwkAemxHAnxMNuwT5JLg==
+js-yaml@^5.6.0:
+  version "5.6.0"
+  resolved "https://registry.yarnpkg.com/js-yaml/-/js-yaml-5.6.0.tgz#e17aa1605da9959a9e04b758a721eaeae2730c15"
+  integrity sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==
   dependencies:
     argparse "^3.0.3"
 
@@ -17279,10 +17279,10 @@ toidentifier@1.0.1, toidentifier@~1.0.1:
   resolved "https://registry.yarnpkg.com/toidentifier/-/toidentifier-1.0.1.tgz#3be34321a88a820ed1bd80dfaa33e479fbb8dd35"
   integrity sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==
 
-tokenx@^2.2.2:
-  version "2.2.2"
-  resolved "https://registry.yarnpkg.com/tokenx/-/tokenx-2.2.2.tgz#1f850eaa2f8d84bb81a1184d3b5134943e6595b1"
-  integrity sha512-Oq0Vgd88BUj+Mey7YBdpvRx4SmV2Wv0FwWhBQ1X91L8oihNu5XR0xmK9cD4/ryml7ynVm8y9kzUk1DFABc72SQ==
+tokenx@^2.3.0:
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/tokenx/-/tokenx-2.3.0.tgz#62bdae388c8c90c2c9c2182030d62052c678c66e"
+  integrity sha512-0+P6WYAXoRWejUFJWjlTeAJF8pIokWI57rS/E04UM5iKmOqSdT/95/xZtPy72ZPOYTINF3dpmA3F1bqeTNe5fw==
 
 totalist@^3.0.0:
   version "3.0.1"
