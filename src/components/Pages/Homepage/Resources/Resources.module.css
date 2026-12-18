@@ -1,6 +1,6 @@
 .resources {
   padding-bottom: 5.25rem; /* 84px */
-  background-color: var(--color-white);
+  background-color: var(--color-surface-page);
   max-width: var(--lp-section-max-width);
   margin: 0 auto;
 
@@ -54,7 +54,7 @@
         & > a {
           display: flex;
           align-items: center;
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
           font-weight: 500;
 
           svg {
@@ -233,12 +233,12 @@
 
 a.resourceItem {
   &:hover {
-    background: var(--color-white);
+    background: var(--color-surface-raised);
     cursor: pointer;
     box-shadow: var(--lp-box-shadow);
     text-decoration: none;
     .resourceTitle {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
     }
   }
 }
@@ -267,7 +267,9 @@ a.resourceItem {
     &::after {
       content: "";
       position: absolute;
-      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2216%22%20viewBox%3D%220%200%2018%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M11.0303%201.19233C10.7374%200.899433%2010.2626%200.899433%209.96967%201.19233C9.67678%201.48522%209.67678%201.96009%209.96967%202.25299L15.4393%207.72266H0.75C0.335786%207.72266%200%208.05844%200%208.47266C0%208.88687%200.335786%209.22266%200.75%209.22266H15.4393L9.96967%2014.6923C9.67678%2014.9852%209.67678%2015.4601%209.96967%2015.753C10.2626%2016.0459%2010.7374%2016.0459%2011.0303%2015.753L17.7803%209.00299C17.9268%208.85654%2018%208.6646%2018%208.47266C18%208.37096%2017.9798%208.274%2017.9431%208.18557C17.9065%208.09711%2017.8522%208.01423%2017.7803%207.94233L11.0303%201.19233Z%22%20fill%3D%22%23512FC9%22%2F%3E%3C%2Fsvg%3E");
+      background-color: var(--color-primary-text);
+      mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2216%22%20viewBox%3D%220%200%2018%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M11.0303%201.19233C10.7374%200.899433%2010.2626%200.899433%209.96967%201.19233C9.67678%201.48522%209.67678%201.96009%209.96967%202.25299L15.4393%207.72266H0.75C0.335786%207.72266%200%208.05844%200%208.47266C0%208.88687%200.335786%209.22266%200.75%209.22266H15.4393L9.96967%2014.6923C9.67678%2014.9852%209.67678%2015.4601%209.96967%2015.753C10.2626%2016.0459%2010.7374%2016.0459%2011.0303%2015.753L17.7803%209.00299C17.9268%208.85654%2018%208.6646%2018%208.47266C18%208.37096%2017.9798%208.274%2017.9431%208.18557C17.9065%208.09711%2017.8522%208.01423%2017.7803%207.94233L11.0303%201.19233Z%22%20fill%3D%22%23512FC9%22%2F%3E%3C%2Fsvg%3E");
+      mask-repeat: no-repeat;
       width: 18px;
       height: 15px;
       right: -29px;
@@ -277,7 +279,7 @@ a.resourceItem {
       transition: opacity 0.15s ease-in-out;
     }
     &:hover {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
       &::after {
         opacity: 1;
       }
@@ -343,7 +345,7 @@ a.resourceItem {
 }
 
 .tag {
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-tonal-neutral-0);
   border-radius: var(--m-1);
   padding: var(--m-1) var(--m-2);
@@ -389,14 +391,16 @@ a.resourceItem {
       &::after {
         content: "";
         position: absolute;
-        background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2210%22%20viewBox%3D%220%200%2012%2010%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M7.35355%200.146447C7.15829%20-0.0488155%206.84171%20-0.0488155%206.64645%200.146447C6.45118%200.341709%206.45118%200.658291%206.64645%200.853553L10.2929%204.5H0.5C0.223858%204.5%200%204.72386%200%205C0%205.27614%200.223858%205.5%200.5%205.5H10.2929L6.64645%209.14645C6.45118%209.34171%206.45118%209.65829%206.64645%209.85355C6.84171%2010.0488%207.15829%2010.0488%207.35355%209.85355L11.8536%205.35355C11.9512%205.25592%2012%205.12796%2012%205C12%204.93221%2011.9865%204.86756%2011.9621%204.80861C11.9377%204.74964%2011.9015%204.69439%2011.8536%204.64645L7.35355%200.146447Z%22%20fill%3D%22%23512FC9%22%2F%3E%3C%2Fsvg%3E");
+        background-color: var(--color-primary-text);
+        mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2210%22%20viewBox%3D%220%200%2012%2010%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M7.35355%200.146447C7.15829%20-0.0488155%206.84171%20-0.0488155%206.64645%200.146447C6.45118%200.341709%206.45118%200.658291%206.64645%200.853553L10.2929%204.5H0.5C0.223858%204.5%200%204.72386%200%205C0%205.27614%200.223858%205.5%200.5%205.5H10.2929L6.64645%209.14645C6.45118%209.34171%206.45118%209.65829%206.64645%209.85355C6.84171%2010.0488%207.15829%2010.0488%207.35355%209.85355L11.8536%205.35355C11.9512%205.25592%2012%205.12796%2012%205C12%204.93221%2011.9865%204.86756%2011.9621%204.80861C11.9377%204.74964%2011.9015%204.69439%2011.8536%204.64645L7.35355%200.146447Z%22%20fill%3D%22%23512FC9%22%2F%3E%3C%2Fsvg%3E");
+        mask-repeat: no-repeat;
         width: 12px;
         height: 10px;
       }
     }
 
     &:hover {
-      color: var(--color-dark-purple);
+      color: var(--color-primary-text);
 
       span {
         &::after {

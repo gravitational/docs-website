@@ -60,7 +60,7 @@
 
     &:focus {
       outline: none;
-      border-color: #4b31c1;
+      border-color: var(--color-primary-text);
       box-shadow: 0 0 0 3px rgba(75, 49, 193, 0.1);
     }
 
@@ -70,10 +70,9 @@
   }
 
   .commentTextarea.error {
-    border-color: #e53e3e;
+    border-color: var(--color-interactive-danger-default);
 
     &:focus {
-      border-color: #e53e3e;
       box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
     }
   }
@@ -119,7 +118,7 @@
 
         &.active {
           border-color: var(--color-dark-purple);
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
           svg path {
             fill: var(--color-dark-purple);
           }
@@ -142,7 +141,7 @@
         color: var(--color-black);
 
         &.active {
-          color: var(--color-dark-purple);
+          color: var(--color-primary-text);
         }
       }
 
@@ -168,9 +167,9 @@
         &.active {
           &:hover {
             background-color: var(--color-interactive-primary-hover);
-            color: var(--color-white);
+            color: var(--color-on-filled);
             svg path {
-              fill: var(--color-white);
+              fill: var(--color-on-filled);
             }
           }
         }

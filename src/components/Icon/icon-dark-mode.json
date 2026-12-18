@@ -1,0 +1,17 @@
+{
+  "$comment": "Icons with dark parts plus other colors (see iconColors.ts) whose dark parts should stay as dark in dark mode. Checked by iconColors.test.ts.",
+  "keepAsDrawn": [
+    "svg/jenkins.svg",
+    "teleport-svg/jenkins.svg",
+    "svg/jetbrains.svg",
+    "svg/linux.svg",
+    "svg/msteams.svg",
+    "svg/notion.svg",
+    "svg/one-login.svg",
+    "svg/laptop.svg",
+    "teleport-svg/auto-discovery.svg",
+    "teleport-svg/cloud-providers.svg",
+    "svg/postgresql.svg",
+    "svg/putty-winscp.svg"
+  ]
+}

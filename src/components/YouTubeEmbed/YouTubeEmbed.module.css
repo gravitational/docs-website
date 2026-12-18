@@ -25,7 +25,7 @@
 
 .playButton {
   position: absolute;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border-radius: var(--r-lg);
   padding: var(--m-1-5);
   box-shadow:
@@ -36,5 +36,9 @@
   &.mediumButton {
     padding: var(--m-1);
     border-radius: var(--m-1-5);
+  }
+
+  svg [fill]:not([fill="none"]) {
+    fill: var(--color-primary-text);
   }
 }

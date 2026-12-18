@@ -137,7 +137,10 @@ export const Method: React.FC<EnrollmentMethod> = ({
                 to={href}
                 className={styles.methodLink}
                 style={{
-                  color: linkColor === "purple" ? "#512fc9" : "#000000",
+                  color:
+                    linkColor === "purple"
+                      ? "var(--color-primary-text)"
+                      : "var(--color-black)",
                 }}
               >
                 {title}
@@ -201,7 +204,8 @@ export const Method: React.FC<EnrollmentMethod> = ({
                     {tag.href ? (
                       <Link
                         className={cn(styles.tag, {
-                          [styles.referencesVariant]: variant === "references" && !tag.icon,
+                          [styles.referencesVariant]:
+                            variant === "references" && !tag.icon,
                         })}
                         to={tag.href}
                       >

@@ -1,7 +1,7 @@
 .docsNavigation {
   display: none;
   top: var(--ifm-navbar-height);
-  background-color: var(--color-white);
+  background-color: var(--color-surface-page);
   z-index: var(--ifm-z-index-fixed);
   max-width: 100vw;
   height: var(--docs-top-nav-height);
@@ -49,7 +49,7 @@
   }
 
   .mobileActiveLabel {
-    color: var(--color-dark-purple);
+    color: var(--color-primary-text);
     max-height: var(--docs-top-nav-height);
     font-weight: var(--fw-bold);
     font-size: 13px;
@@ -71,7 +71,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    background-color: var(--color-white);
+    background-color: var(--color-surface-page);
     visibility: hidden;
     height: 0;
 
@@ -130,7 +130,7 @@
             z-index: 1;
             width: 150%;
             display: none;
-            background-color: var(--color-white);
+            background-color: var(--color-surface-menu);
             box-shadow: var(--box-shadow);
             padding: 8px 0;
             box-shadow: 0 5px 20px 0 rgba(19, 19, 19, 0.1);
@@ -150,11 +150,11 @@
           padding: var(--m-1) 0;
 
           &:hover {
-            color: var(--color-dark-purple);
+            color: var(--color-primary-text);
           }
 
           &.active {
-            color: var(--color-dark-purple);
+            color: var(--color-primary-text);
             font-weight: var(--fw-bold);
           }
 
@@ -172,7 +172,7 @@
             display: block;
           }
           .navLink {
-            color: var(--color-dark-purple);
+            color: var(--color-primary-text);
           }
         }
 
@@ -222,7 +222,7 @@
       }
 
       &.active {
-        color: var(--color-dark-purple);
+        color: var(--color-primary-text);
 
         &::after {
           background-color: var(--color-dark-purple);

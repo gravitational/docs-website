@@ -34,6 +34,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--color-primary-text);
+
+  svg [fill]:not([fill="none"]) {
+    fill: currentColor;
+  }
 }
 
 .titleWrapper {
@@ -43,7 +48,7 @@
 .title {
   margin: 0;
   font-size: 20px;
-  color: var(--color-dark-purple);
+  color: var(--color-primary-text);
 }
 
 .subtitle {
