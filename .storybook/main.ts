@@ -56,6 +56,14 @@ const config: StorybookConfig = {
       },
     });
 
+    config.module?.rules?.push({
+      test: /highlightjs-terraform[\\/]terraform\.js$/,
+      loader: path.resolve(
+        __dirname,
+        "../server/strip-hljs-terraform-shim.cjs",
+      ),
+    });
+
     const imageRule = config.module?.rules?.find((rule) => {
       const test = (rule as { test: RegExp }).test;
 
