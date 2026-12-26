@@ -9,8 +9,6 @@ import styles from "./Header.module.css";
 import Link from "@docusaurus/Link";
 import { useNavbarMobileSidebar } from "@docusaurus/theme-common/internal";
 import { translate } from "@docusaurus/Translate";
-import { useInkeepSearch } from "@site/src/hooks/useInkeepSearch";
-import { InlineSearch } from "../Pages/Homepage/DocsHeader/InlineSearch";
 import { useActiveDocContext } from "@docusaurus/plugin-content-docs/client";
 import { getVersionedUrl } from "@site/utils/general";
 import Button from "../Button";
@@ -24,9 +22,6 @@ const Header = () => {
     setIsNavigationVisible((value) => !value);
     toggle();
   }, [isNavigationVisible]);
-  const { setIsOpen } = useInkeepSearch({
-    enableAIChat: true,
-  });
   const { activeVersion } = useActiveDocContext();
 
   useEffect(() => {
@@ -73,11 +68,7 @@ const Header = () => {
           </Link>
         </div>
         <div className={styles.centerSection}>
-          <InlineSearch
-            className={styles.inlineSearch}
-            mobilePlaceholder="Search"
-            displayAskAiButton
-          />
+          <span className={styles.searchStatus}>Search under maintenance</span>
         </div>
         <div className={styles.rightSection}>
           <Button

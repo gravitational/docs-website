@@ -1,5 +1,5 @@
 import React from "react";
-import { InlineSearch } from "./InlineSearch";
+import Icon from "../../../Icon";
 import styles from "./DocsHeader.module.css";
 import Link from "@docusaurus/Link";
 
@@ -26,8 +26,11 @@ function DocsHeader({
         <div className={hideTitleSection ? "visually-hidden" : styles.title}>
           {title}
         </div>
-        <div className={styles.searchBar}>
-          <InlineSearch enableKeyboardShortcut={false} />
+        <div className={styles.searchStatus}>
+          <span aria-hidden="true">
+            <Icon name="magnify" size="md" />
+          </span>
+          <p>Search and Ask AI are temporarily unavailable for maintenance.</p>
         </div>
 
         {quickActions.length > 0 && (
