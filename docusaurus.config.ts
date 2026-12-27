@@ -39,7 +39,6 @@ import {
 } from "./server/tracking-plugins";
 import { llmsTxtPluginOptions } from "./server/llms";
 import { fetchVideoMeta } from "./server/youtube-meta";
-import { getFromSecretOrEnv } from "./utils/general";
 import addTokenCounts from "./server/llms/add-token-counts";
 import pluginRedirectsJSON from "./server/plugin-redirects-json";
 
@@ -73,11 +72,6 @@ const config: Config = {
       rspackPersistentCache: false,
       mdxCrossCompilerCache: true,
       ssgWorkerThreads: true,
-    },
-  },
-  customFields: {
-    inkeepConfig: {
-      apiKey: getFromSecretOrEnv("INKEEP_API_KEY"),
     },
   },
   clientModules: [

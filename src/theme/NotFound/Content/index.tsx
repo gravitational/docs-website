@@ -11,7 +11,6 @@ import {
   possibleMovedPages,
   nearestAvailableCategoryIndex,
 } from "/src/utils/suggestions";
-import Search from "/src/components/Search";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 
 export default function NotFoundContent({ className }: Props): ReactNode {
@@ -71,8 +70,6 @@ export default function NotFoundContent({ className }: Props): ReactNode {
               <ul>{altLinks}</ul>
             </>
           )}
-          <p>{"Search the docs:"}</p>
-          <p><Search /></p>
           <p>
             {"If the URL path is correct, you can "}
             <a href={getReportIssueURL(pathname)} target={"_blank"}>
