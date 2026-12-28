@@ -5,7 +5,6 @@ import type { VFile } from "vfile";
 import llmsTxtPlugin from "@signalwire/docusaurus-plugin-llms-txt";
 import docsNavigationConfig from "./data/docs-navigation.json";
 
-import { definer as hcl } from "highlightjs-terraform";
 import path from "path";
 import {
   getRootDir,
@@ -22,6 +21,7 @@ import {
 import { extendedPostcssConfigPlugin } from "./server/postcss";
 import { getRedirects } from "./server/redirects";
 import { rehypeHLJS } from "./server/rehype-hljs";
+import { HLJS_ALIASES, HLJS_LANGUAGES } from "./src/utils/hljs";
 import remarkCodeSnippet from "./server/remark-code-snippet";
 import remarkIncludes from "./server/remark-includes";
 import remarkNoH1 from "./server/remark-no-h1";
@@ -41,6 +41,7 @@ import { llmsTxtPluginOptions } from "./server/llms";
 import { fetchVideoMeta } from "./server/youtube-meta";
 import addTokenCounts from "./server/llms/add-token-counts";
 import pluginRedirectsJSON from "./server/plugin-redirects-json";
+import preserveHljsTerraformExports from "./server/preserve-hljs-terraform-exports";
 
 const latestVersion = getLatestVersion();
 
@@ -396,13 +397,9 @@ const config: Config = {
         beforeDefaultRehypePlugins: [
           [
             rehypeHLJS,
-            {
-              aliases: {
-                bash: ["bsh", "systemd", "code", "powershell"],
-                yaml: ["conf", "toml"],
-              },
-              languages: { hcl: hcl },
-            },
+            // Shared with the CodeBlock component, which highlights the same way
+            // at runtime.
+            { aliases: HLJS_ALIASES, languages: HLJS_LANGUAGES },
           ],
         ],
         onInlineTags: "throw",
@@ -432,6 +429,7 @@ const config: Config = {
         },
       };
     },
+    preserveHljsTerraformExports,
     transcendConsentPlugin,
     extendedPostcssConfigPlugin,
     clayTrackingPlugin,
