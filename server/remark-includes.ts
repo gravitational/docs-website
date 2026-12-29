@@ -41,6 +41,7 @@ interface ResolveIncludesProps {
   value: string;
   filePath: string;
   rootDir: string;
+  includeStack: readonly string[];
 }
 
 export interface ParameterAssignments {
@@ -213,6 +214,7 @@ const resolveIncludes = ({
   value,
   filePath,
   rootDir,
+  includeStack,
 }: ResolveIncludesProps) => {
   let error: string | undefined;
 
@@ -223,6 +225,11 @@ const resolveIncludes = ({
   const result = value.replace(includeRegexp, (fullInclude, includeExpr) => {
     const includePath = includeExpr.split(" ")[0];
     const fullImportPath = join(rootDir, includePath);
+
+    if (includeStack.includes(fullImportPath)) {
+      error = `Circular include ${includePath} in file ${filePath}.`;
+      return fullInclude;
+    }
 
     if (existsSync(fullImportPath)) {
       let content = readFileSync(fullImportPath, "utf-8");
@@ -343,46 +350,68 @@ export default function remarkIncludes({
 
     const lastErrorIndex = vfile.messages.length;
 
-    visitParents(root, isInclude, (node: Node, ancestors: Parent[]) => {
-      if (node.type === "code") {
-        let code = node as Code;
-        const noIncludes = numIncludes(code.value);
-        for (let i = 0; i < (noIncludes ?? 0); i++) {
-          const { result, error } = resolveIncludes({
-            value: code.value,
-            filePath: vfile.path,
-            rootDir: resolvedRootDir,
-          });
+    const expandTree = (
+      tree: Root,
+      filePath: string,
+      includeStack: readonly string[],
+    ): void => {
+      const replacements: {
+        container: Parent;
+        paragraph: Parent;
+        partial: Root;
+      }[] = [];
 
-          if (resolve) {
-            code.value = result;
+      visitParents(tree, isInclude, (node: Node, ancestors: Parent[]) => {
+        if (node.type === "code") {
+          let code = node as Code;
+          const noIncludes = numIncludes(code.value);
+          for (let i = 0; i < (noIncludes ?? 0); i++) {
+            const { result, error } = resolveIncludes({
+              value: code.value,
+              filePath,
+              includeStack,
+              rootDir: resolvedRootDir,
+            });
+
+            if (resolve) {
+              code.value = result;
+            }
+
+            if (lint && error) {
+              vfile.message(error, node);
+            }
           }
+        } else if (node.type === "text") {
+          const parent = ancestors[ancestors.length - 1];
 
-          if (lint && error) {
-            vfile.message(error, node);
-          }
-        }
-      } else if (node.type === "text") {
-        const parent = ancestors[ancestors.length - 1];
+          if (parent.type === "paragraph") {
+            const txt = node as Text;
+            if (parent.children && parent.children.length === 1) {
+              if (exactIncludeRegexp.test(txt.value.trim())) {
+                const { result, error } = resolveIncludes({
+                  value: txt.value.trim(),
+                  filePath,
+                  includeStack,
+                  rootDir: resolvedRootDir,
+                });
 
-        if (parent.type === "paragraph") {
-          const txt = node as Text;
-          if (parent.children && parent.children.length === 1) {
-            if (exactIncludeRegexp.test(txt.value.trim())) {
-              const { result, error } = resolveIncludes({
-                value: txt.value,
-                filePath: vfile.path,
-                rootDir: resolvedRootDir,
-              });
+                if (error) {
+                  if (lint) {
+                    vfile.message(error, node);
+                  }
+                  return;
+                }
 
-              const includeExpr = txt.value.match(exactIncludeRegexp)![1];
-              const path = includeExpr.split(" ")[0];
+                const includeExpr = txt.value
+                  .trim()
+                  .match(exactIncludeRegexp)![1];
+                const path = includeExpr.split(" ")[0];
 
-              // Parse the partial as a Markdown AST and insert it into the
-              // parent AST.
-              if (resolve) {
                 if (path.match(/\.mdx?$/)) {
-                  const tree = fromMarkdown(result, {
+                  if (!resolve && !lint) {
+                    return;
+                  }
+                  const partial = fromMarkdown(result, {
                     extensions: [mdxjs(), gfm(), frontmatter()],
                     mdastExtensions: [
                       mdxFromMarkdown(),
@@ -391,36 +420,43 @@ export default function remarkIncludes({
                     ],
                   });
 
-                  // Parsing the include results in embedding the <summary> of
-                  // a <details> box in a <p>, which prevents Docusaurus from
-                  // rendering the summary correctly. Make the summary a
-                  // first-level child of the <details>.
-                  visit(tree as unknown as Node, elevateSummary as Visitor);
+                  if (resolve) {
+                    visit(
+                      partial as unknown as Node,
+                      elevateSummary as Visitor,
+                    );
 
-                  // Replace relative paths in the partial so they match the
-                  // directory structure of the including page.
-                  updatePaths?.({
-                    node: tree as Root,
-                    versionRootDir: resolvedRootDir,
-                    includePath: path,
-                    vfile,
-                  });
+                    // Rebase this partial's assets before inserting descendants,
+                    // which will each be rebased from their own source file.
+                    updatePaths?.({
+                      node: partial as Root,
+                      versionRootDir: resolvedRootDir,
+                      includePath: path,
+                      vfile,
+                    });
+                  }
 
-                  const grandParent = ancestors[ancestors.length - 2] as Parent;
-                  const parentIndex = grandParent.children.indexOf(parent);
+                  const partialPath = join(resolvedRootDir, path);
+                  expandTree(partial as Root, partialPath, [
+                    ...includeStack,
+                    partialPath,
+                  ]);
 
-                  grandParent.children.splice(
-                    parentIndex,
-                    1,
-                    ...(tree as Root).children,
-                  );
-                } else {
+                  if (resolve) {
+                    replacements.push({
+                      container: ancestors[ancestors.length - 2],
+                      paragraph: parent,
+                      partial,
+                    });
+                  }
+                } else if (resolve) {
                   txt.value = result;
                 }
-              }
-
-              if (lint && error) {
-                vfile.message(error, node);
+              } else if (lint) {
+                vfile.message(
+                  "Includes only works if they are the only content on the line",
+                  node,
+                );
               }
             } else if (lint) {
               vfile.message(
@@ -428,17 +464,23 @@ export default function remarkIncludes({
                 node,
               );
             }
-          } else if (lint) {
-            vfile.message(
-              "Includes only works if they are the only content on the line",
-              node,
-            );
           }
+        } else if (lint) {
+          vfile.message(
+            "Includes only work in paragraphs and code blocks",
+            node,
+          );
         }
-      } else if (lint) {
-        vfile.message("Includes only work in paragraphs and code blocks", node);
+      });
+
+      // Keep the visitor's child indices stable while it walks this file.
+      for (const { container, paragraph, partial } of replacements) {
+        const index = container.children.indexOf(paragraph);
+        container.children.splice(index, 1, ...partial.children);
       }
-    });
+    };
+
+    expandTree(root, vfile.path, []);
 
     updateMessages({
       vfile,
